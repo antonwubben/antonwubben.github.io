@@ -35,18 +35,18 @@
 <article class="article">
 
 <h1>Politique de confidentialité de Glutenmaps</h1>
-<p class="meta">Dernière mise à jour : 11 novembre 2026</p>
+<p class="meta">Dernière mise à jour : 28 novembre 2026</p>
 
 <p>Glutenmaps est une app iOS qui affiche les lieux sans gluten à proximité. Elle est développée sur son temps libre par Anton Wubben. Cette politique décrit les données utilisées par l'app et ce qu'il en advient.</p>
 
 <h2>En résumé</h2>
 <ul>
-  <li>Glutenmaps n'a pas de compte et ne collecte aucune donnée personnelle.</li>
+  <li>Aucun compte Glutenmaps n’est nécessaire. Pour contribuer, vous pouvez vous connecter à OpenStreetMap de manière facultative. Vous saisissez votre mot de passe sur la page officielle d’OpenStreetMap ; l’app ne le conserve pas et garde le jeton d’accès OAuth dans le trousseau de votre appareil.</li>
   <li>Votre position n'est utilisée que lorsque l'app est ouverte, pour afficher les lieux proches et calculer les temps de trajet. Elle n'est stockée sur aucun serveur du développeur.</li>
   <li>Pour récupérer les lieux, les coordonnées de la zone consultée et ce que vous saisissez dans le champ de recherche sont envoyés à notre base de données de lieux. Hors de la zone qu'elle couvre, seules les coordonnées vont à des serveurs publics d'OpenStreetMap.</li>
   <li>Les lieux enregistrés et vos réglages sont synchronisés via iCloud entre vos propres appareils, si iCloud est activé. L'historique ne se trouve que sur votre appareil.</li>
-  <li>Aucun service d'analyse ou de suivi n'est utilisé.</li>
-  <li>Le bouton « Chercher des avis » ouvre Google dans votre navigateur, avec le nom, la ville et le pays du lieu. L'app elle-même n'envoie rien à Google.</li>
+  <li>Glutenmaps n’utilise pas ses propres outils d’analyse, de publicité ou de suivi.</li>
+  <li>La recherche d’avis ouvre Google Search dans une fenêtre Safari intégrée à l’app. Google reçoit la requête complète, avec le nom et la localisation du ou des établissements, ainsi que les données habituelles de connexion. L’app ne relit pas les résultats.</li>
 </ul>
 
 <h2>Position</h2>
@@ -62,19 +62,23 @@
 <p>Pour un lieu, l'app affiche le temps de trajet et la distance en voiture et à pied. Ils sont calculés par Plans d'Apple : votre position et celle du lieu sont donc envoyées à Apple. La <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">politique de confidentialité d'Apple</a> s'applique. Le bouton d'itinéraire ouvre l'itinéraire dans l'app de navigation de votre appareil.</p>
 
 <h2>Recherche d'avis</h2>
-<p>Le bouton « Chercher des avis » ouvre Google dans votre navigateur avec une recherche contenant le nom, la ville et le pays du lieu, jamais votre propre position. Pour déterminer la ville et le pays, l'app interroge Plans d'Apple sur la position du lieu. L'app elle-même n'envoie rien à Google et ne relit pas les résultats de recherche. Dès l'ouverture de Google, la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">politique de confidentialité de Google</a> s'applique.</p>
+<p>Pour un lieu, la recherche contient le nom et la ville (ainsi que le pays) de l’établissement. Pour la comparaison sur la carte, elle contient les noms, les adresses abrégées et le statut sans gluten connu des lieux sélectionnés, ainsi que la ville et le pays du centre de la carte. La question complète demande à Google d’évaluer les avis et les sources locales concernant la sécurité liée à la maladie cœliaque, la contamination croisée et une éventuelle certification, et nomme l’association locale de personnes cœliaques. Pour un lieu, l’app demande à Plans d’Apple sa ville et son pays à partir des coordonnées de l’établissement. Pour la comparaison, elle demande à Plans d’Apple la ville et le pays du centre de la carte à partir de ses coordonnées ; si la carte est centrée près de votre position actuelle, Apple peut recevoir votre zone approximative. Les coordonnées exactes ne sont pas incluses dans la recherche Google. Google reçoit néanmoins la requête complète et les données habituelles de connexion, comme votre adresse IP. L’app ne récupère ni ne relit les résultats ; les éventuels textes d’IA affichés sur la page sont générés par Google. À l’ouverture de Google, la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">politique de confidentialité de Google</a> s’applique.</p>
 
 <h2>Liens vers des sites web</h2>
 <p>Si vous touchez le site web d'un lieu ou la mention de la source, cette page s'ouvre dans votre navigateur : le site web du lieu lui-même ou la page du lieu sur OpenStreetMap. Ces sites web ont leurs propres politiques de confidentialité.</p>
 
+<h2>Vérification des sites avec Apple Intelligence</h2>
+<p>Lorsqu’un établissement dispose d’un site web, l’app télécharge directement sur votre appareil sa page d’accueil et les pages utiles, comme les menus, les informations sur les allergènes et la FAQ. La vérification s’arrête dès que des éléments suffisants sont trouvés, ou au bout de 30 secondes maximum. L’app peut aussi lire le texte de PDF ou d’images de menus grâce à la reconnaissance de texte sur l’appareil. Si une page nécessite JavaScript, une fenêtre web temporaire et non persistante peut charger son contenu ; le site et les ressources externes qu’il utilise peuvent alors recevoir des requêtes de votre appareil. Le site de l’établissement et les serveurs externes qui fournissent du contenu reçoivent les données habituelles de connexion, dont votre adresse IP. Si le site manque ou nécessite une vérification complémentaire, l’app peut interroger OpenStreetMap et Plans d’Apple à partir du nom et de la position de l’établissement pour trouver son site ; ces services reçoivent des informations sur ce lieu. L’app vérifie d’abord le texte extrait à l’aide de règles exécutées sur votre appareil. Si une interprétation est nécessaire et que le modèle Apple est disponible, elle utilise également le modèle Foundation d’Apple sur l’appareil. Il n’est envoyé ni aux serveurs de Glutenmaps ni à un service d’IA externe. Le contenu brut temporaire est supprimé après la vérification. Le résultat, les extraits retenus, les adresses des sources et l’heure de vérification sont conservés localement : un résultat est considéré comme actuel pendant 24 heures, et une ancienne version peut rester visible jusqu’à 30 jours pendant une nouvelle vérification. Consultez la <a href="https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel" target="_blank" rel="noopener">documentation Apple sur le modèle exécuté sur l’appareil</a>.</p>
+
 <h2>OpenStreetMap</h2>
 <p>Les données des lieux proviennent d'<a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> et sont sous licence Open Database License (ODbL). Elles sont maintenues par les contributeurs d'OpenStreetMap ; le développeur de Glutenmaps ne garantit ni leur exhaustivité ni leur actualité. En cas de doute ou d'allergie, vérifiez toujours directement auprès de l'établissement.</p>
+<p>Pour modifier un lieu, vous pouvez vous connecter à OpenStreetMap de manière facultative. Vous saisissez votre mot de passe sur la page officielle d’OpenStreetMap. L’app échange le code d’autorisation OAuth auprès d’OpenStreetMap contre un jeton d’accès et le conserve dans le trousseau de votre appareil. Lorsque vous enregistrez une modification, elle est envoyée à OpenStreetMap et publiée comme contribution de votre compte. La déconnexion supprime le jeton de votre appareil. OpenStreetMap traite votre compte et vos contributions selon ses propres règles.</p>
 
 <h2>Sur votre appareil</h2>
 <p>Les lieux enregistrés (favoris) et vos réglages (comme le type de carte, le lieu de départ et la langue) sont, si iCloud est activé, synchronisés via iCloud entre vos propres appareils utilisant le même identifiant Apple. Cela passe par Apple ; le développeur ne les reçoit ni ne les voit. Si vous désactivez « Synchroniser via iCloud » dans les Réglages de l'app (activé par défaut) ou iCloud pour l'app dans iOS, ils restent uniquement sur votre appareil. L'historique des lieux consultés et une copie des lieux récemment récupérés, avec la zone pour laquelle ils ont été récupérés, ne sont stockés que sur votre appareil et ne sont ni synchronisés ni partagés. À la suppression de l'app, les données de votre appareil disparaissent ; la copie dans iCloud reste et revient si vous réinstallez l'app.</p>
 
 <h2>Enfants</h2>
-<p>L'app ne collecte aucune donnée personnelle et convient donc aussi à une utilisation par des enfants.</p>
+<p>Glutenmaps ne nécessite pas de compte propre, mais ses fonctions de cartes, de recherche, de sites web, Google et de contribution facultative utilisent des services tiers. Les parents ou responsables peuvent décider si ces services conviennent. Si vous envoyez un message par le formulaire de contact, FormSubmit le transmet au développeur.</p>
 
 <h2>Modifications</h2>
 <p>En cas de modification de cette politique, cette page est mise à jour, avec la date en haut.</p>
