@@ -35,18 +35,18 @@
 <article class="article">
 
 <h1>Política de privacidad de Glutenmaps</h1>
-<p class="meta">Última actualización: 11 de noviembre de 2026</p>
+<p class="meta">Última actualización: 28 de noviembre de 2026</p>
 
 <p>Glutenmaps es una app para iOS que muestra lugares sin gluten cercanos. La desarrolla Anton Wubben en su tiempo libre. Esta política describe qué datos usa la app y qué ocurre con ellos.</p>
 
 <h2>Resumen</h2>
 <ul>
-  <li>Glutenmaps no tiene cuenta y no recopila datos personales.</li>
+  <li>No necesitas una cuenta de Glutenmaps. Si quieres colaborar, puedes iniciar sesión opcionalmente en OpenStreetMap. Introduces la contraseña en la página oficial de OpenStreetMap; la app no la guarda y conserva el token de acceso OAuth en el llavero de tu dispositivo.</li>
   <li>Tu ubicación solo se usa mientras la app está abierta, para mostrar lugares cercanos y calcular tiempos de viaje. No se almacena en ningún servidor del desarrollador.</li>
   <li>Para obtener lugares, las coordenadas de la zona que ves y lo que escribes en el campo de búsqueda se envían a nuestra base de datos de lugares. Fuera de la zona que esta cubre, solo las coordenadas van a servidores públicos de OpenStreetMap.</li>
   <li>Los lugares guardados y tus ajustes se sincronizan mediante iCloud entre tus propios dispositivos, si iCloud está activado. El historial solo está en tu propio dispositivo.</li>
-  <li>No se usan servicios de análisis o seguimiento.</li>
-  <li>El botón «Buscar reseñas» abre Google en tu navegador, con el nombre, la población y el país del lugar. La propia app no envía nada a Google.</li>
+  <li>Glutenmaps no utiliza herramientas propias de análisis, publicidad ni seguimiento.</li>
+  <li>La búsqueda de reseñas abre Google Search en una vista de Safari dentro de la app. Google recibe la consulta completa con el nombre y la ubicación del establecimiento o establecimientos, además de los datos habituales de conexión. La app no lee los resultados.</li>
 </ul>
 
 <h2>Ubicación</h2>
@@ -62,19 +62,23 @@
 <p>En cada lugar, la app muestra el tiempo y la distancia en coche y a pie. Los calcula Apple Mapas, por lo que tu ubicación y la del lugar se envían a Apple. Se aplica la <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">política de privacidad de Apple</a>. El botón de ruta abre la ruta en la app de navegación de tu dispositivo.</p>
 
 <h2>Buscar reseñas</h2>
-<p>El botón «Buscar reseñas» abre Google en tu navegador con una búsqueda con el nombre, la población y el país del lugar, nunca tu propia ubicación. Para determinar la población y el país, la app consulta a Apple Mapas la ubicación del lugar. La propia app no envía nada a Google y no lee los resultados de búsqueda. Desde el momento en que se abre Google, se aplica la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
+<p>Para un lugar, la búsqueda incluye el nombre y la localidad (y el país) del establecimiento. Para la comparación del mapa, incluye los nombres, las direcciones breves y el estado sin gluten conocido de los lugares seleccionados, además de la localidad y el país del centro del mapa. La pregunta completa pide a Google que valore reseñas y fuentes locales sobre seguridad para la celiaquía, contaminación cruzada y posibles certificaciones, e incluye el nombre de la organización celíaca local. Para un lugar, la app consulta Apple Maps con las coordenadas del establecimiento para obtener su localidad y país. Para la comparación, consulta Apple Maps con las coordenadas del centro del mapa; si el mapa está centrado cerca de tu ubicación actual, Apple puede recibir tu zona aproximada. Las coordenadas exactas no se incluyen en la búsqueda de Google. Google sí recibe la consulta completa y los datos habituales de conexión, como tu dirección IP. La app no descarga ni lee los resultados; cualquier texto de IA que aparezca en la página lo genera Google. Al abrir Google, se aplica la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
 
 <h2>Enlaces a sitios web</h2>
 <p>Si pulsas la web de un lugar o la fuente, esa página se abre en tu navegador: la web del propio lugar o la página del lugar en OpenStreetMap. Esos sitios web tienen sus propias políticas de privacidad.</p>
 
+<h2>Comprobación de sitios web con Apple Intelligence</h2>
+<p>Cuando hay una web del establecimiento, la app descarga directamente en tu dispositivo la página de inicio y páginas relacionadas, como menús, información sobre alérgenos y preguntas frecuentes. La comprobación se detiene al encontrar pruebas suficientes o, como máximo, después de 30 segundos. La app también puede leer texto de PDF o imágenes de menús mediante reconocimiento de texto en el dispositivo. Si una página necesita JavaScript, una vista web temporal y no persistente puede cargar su contenido; la página y los recursos externos que utilice podrían recibir solicitudes de tu dispositivo. La web del establecimiento y los servidores de contenido externos reciben los datos habituales de conexión, incluida tu dirección IP. Si falta la web o se necesita una comprobación adicional, la app puede consultar OpenStreetMap y Apple Maps para encontrarla usando el nombre y la ubicación del establecimiento; esos servicios reciben información sobre ese lugar. La app comprueba primero el texto extraído con reglas en el dispositivo. Si hace falta interpretarlo y el modelo de Apple está disponible, también utiliza el modelo Foundation de Apple en el dispositivo. No se envía a los servidores de Glutenmaps ni a un servicio externo de IA. El contenido bruto temporal se elimina al terminar la comprobación. El resultado, los fragmentos seleccionados como prueba, las URL de origen y la hora se guardan localmente: el resultado se considera actual durante 24 horas y una versión anterior puede seguir visible hasta 30 días mientras la app vuelve a comprobarlo. Consulta la <a href="https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel" target="_blank" rel="noopener">documentación de Apple sobre el modelo integrado</a>.</p>
+
 <h2>OpenStreetMap</h2>
 <p>Los datos de los lugares proceden de <a href="https://www.openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> y se publican bajo la Open Database License (ODbL). Los datos los mantienen colaboradores de OpenStreetMap; el desarrollador de Glutenmaps no garantiza que estén completos ni actualizados. Si tienes dudas o una alergia, consulta siempre directamente con el establecimiento.</p>
+<p>Si quieres editar un lugar, puedes iniciar sesión opcionalmente a través de OpenStreetMap. Introduces la contraseña en la página oficial de OpenStreetMap. La app intercambia con OpenStreetMap el código de autorización OAuth por un token de acceso y lo guarda en el llavero de tu dispositivo. Al guardar un cambio, se envía a OpenStreetMap y se publica como una contribución de tu cuenta. Al cerrar sesión, la app elimina el token del dispositivo. OpenStreetMap gestiona tu cuenta y tus contribuciones según sus propias políticas.</p>
 
 <h2>En tu dispositivo</h2>
 <p>Los lugares guardados (marcadores) y tus ajustes (como el tipo de mapa, la ubicación de inicio y el idioma) se sincronizan, si iCloud está activado, mediante iCloud entre tus propios dispositivos con el mismo ID de Apple. Esto pasa por Apple; el desarrollador no los recibe ni los ve. Si desactivas «Sincronizar con iCloud» en los Ajustes de la app (viene activado por defecto) o desactivas iCloud para la app en iOS, solo permanecen en tu dispositivo. El historial de lugares vistos y una copia de los lugares obtenidos recientemente, con la zona para la que se obtuvieron, solo se guardan en tu dispositivo y no se sincronizan ni se comparten. Al eliminar la app desaparecen los datos de tu dispositivo; la copia en iCloud permanece y vuelve si reinstalas la app.</p>
 
 <h2>Menores</h2>
-<p>La app no recoge datos personales y, por tanto, también es adecuada para su uso por menores.</p>
+<p>Glutenmaps no requiere una cuenta propia, pero sus funciones de mapas, búsqueda, sitios web, Google y contribuciones opcionales utilizan servicios de otros proveedores. Los padres o tutores pueden decidir si esos servicios son adecuados. Si envías un mensaje mediante el formulario de contacto, FormSubmit lo entrega al desarrollador.</p>
 
 <h2>Cambios</h2>
 <p>Si esta política cambia, se actualizará esta página, con la fecha en la parte superior.</p>
