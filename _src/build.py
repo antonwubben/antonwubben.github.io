@@ -50,9 +50,8 @@ SCRIPT = """<script>
 })();
 </script>"""
 
-# Deze gepubliceerde pagina's bevatten nieuwere product- en privacyteksten.
-# Gebruik hun HTML als bron totdat de teksten en templates gelijklopen.
-EXISTING_HTML_PAGES = {"glutenmaps", "gm_privacy"}
+# Gebruik de actuele Glutenmaps-privacy-HTML totdat de privacybron is gesynchroniseerd.
+EXISTING_HTML_PAGES = {"gm_privacy"}
 
 
 def page_path(lang: str, page: str) -> str:
@@ -174,7 +173,7 @@ def metadata(lang: str, page: str, strings: dict) -> str:
     description = strings[f"{prefix}_description"]
     image_path, alt_key = SOCIAL_IMAGES[page]
     image_url = f"{SITE}/{image_path}"
-    image_alt = strings[alt_key].replace("Glutenmaps", "GlutenMaps")
+    image_alt = strings[alt_key]
     if page == "privacy":
         image_alt = image_alt.replace("Glutenscan", "GlutenScan")
 
@@ -200,6 +199,25 @@ def metadata(lang: str, page: str, strings: dict) -> str:
     lines.extend(f'<meta property="og:{key}" content="{escape(value)}">' for key, value in open_graph)
     lines.extend(f'<meta name="twitter:{key}" content="{escape(value)}">' for key, value in twitter)
     return "\n".join(lines)
+
+
+
+def product_faq(page: str, strings: dict) -> str:
+    """Render the same native disclosure component on both product pages."""
+    prefix = "gc" if page == "glutenscan" else "gm"
+    question_key = re.compile(rf"{prefix}_faq_(\d+)_question")
+    numbers = sorted(int(match[1]) for key in strings if (match := question_key.fullmatch(key)))
+    rows = []
+    for number in numbers:
+        question = escape(strings[f"{prefix}_faq_{number}_question"])
+        answer = escape(strings[f"{prefix}_faq_{number}_answer"])
+        rows.append(
+            f'    <details>\n'
+            f'      <summary>{question}<span class="faq-indicator" aria-hidden="true"></span></summary>\n'
+            f'      <p>{answer}</p>\n'
+            f'    </details>'
+        )
+    return "\n".join(rows)
 
 
 
@@ -243,6 +261,9 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
     s.update(
         metadata=metadata(lang, page, s),
         gc_screenshot_language="nl" if lang == "nl" else "en",
+        gc_app_store_url=f"https://apps.apple.com/{'gb' if lang == 'en' else lang}/app/id6824628987",
+        gm_screenshot_language="nl" if lang == "nl" else "en",
+        product_faq=product_faq(page, s) if page in {"glutenscan", "glutenmaps"} else "",
         lang=lang,
         root=root,
         canonical=canonical(lang, page),
@@ -265,13 +286,13 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
         key = match.group(1)
         if key not in s:
             raise KeyError(f"Onbekende sleutel {{{{{key}}}}} in template {page} ({lang})")
-        return escape(s[key]) if key.startswith(("gc_gallery", "gc_author", "gc_faq", "gc_maps", "gc_result_image", "gc_scan_image", "gc_rules_image", "gc_search_image", "gc_download_title")) else s[key]
+        return escape(s[key]) if key.startswith(("gc_gallery", "gc_author", "gc_faq", "gc_maps", "gc_result_image", "gc_scan_image", "gc_rules_image", "gc_search_image", "gc_download_title", "gm_gallery_", "gm_author_", "gm_scan_", "gm_download_title", "gm_tagline")) else s[key]
 
     return re.sub(r"\{\{(\w+)\}\}", sub, html)
 
 
 def update_existing_html(html: str, lang: str, page: str, strings: dict, css_version: str) -> str:
-    """Ververs gedeelde onderdelen met behoud van de gepubliceerde pagina-inhoud."""
+    """Ververs de gedeelde onderdelen zonder de privacytekst te herschrijven."""
     html = re.sub(r'^<link rel="canonical"[^>]*>\n', "", html, flags=re.MULTILINE)
     localized = strings[lang]
     replacements = (
@@ -283,20 +304,11 @@ def update_existing_html(html: str, lang: str, page: str, strings: dict, css_ver
         (r'<script>\n\(function \(\) \{.*?</script>', SCRIPT),
         (r'(?<=style\.css\?v=)[a-f0-9]+(?=")', css_version),
     )
-    if page == "glutenmaps":
-        replacements += (
-            (r'<h1>[^<]*(?:<span class="heading-topic">[^<]*</span>)?</h1>', "<h1>GlutenMaps</h1>"),
-            (r'(?<=</p>\n    )<p>[^<]*</p>(?=\n\n    <div class="actions">)',
-             f'<p>{escape(localized["gm_tagline"])}</p>'),
-        )
-    else:
-        replacements += ((r'<h1>[^<]*</h1>', f'<h1>{escape(localized["gp_h1"])}</h1>'),)
+    replacements += ((r'<h1>[^<]*</h1>', f'<h1>{escape(localized["gp_h1"])}</h1>'),)
     for pattern, replacement in replacements:
         html, count = re.subn(pattern, lambda _: replacement, html, flags=re.MULTILINE | re.DOTALL)
         if count != 1:
             raise ValueError(f"Verwacht één gedeeld HTML-onderdeel in {page_path(lang, page)}: {pattern}")
-    if page == "glutenmaps":
-        html = re.sub(r'(</?)h3(?=[\s>])', r'\1h2', html)
     return html
 
 
