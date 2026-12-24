@@ -185,6 +185,108 @@ SOCIAL_IMAGES = {
 }
 
 
+WEBSITE_ID = f"{SITE}/#website"
+PERSON_ID = f"{SITE}/#person"
+APPLE_DEVELOPER_PROFILE = "https://apps.apple.com/nl/developer/anton-wubben/id6824628989"
+ASC_APP_IDS = {"glutenscan": "6824628987", "glutenmaps": "6830831651"}
+APP_NAMES = {"glutenscan": "Glutenscan", "glutenmaps": "Glutenmaps"}
+APP_SCREENSHOTS = {
+    "glutenscan": ("scan.jpg", "resultaat.jpg", "uitleg.jpg", "zoeken.jpg"),
+    "glutenmaps": tuple(f"{index:02}.webp" for index in range(1, 7)),
+}
+APP_FEATURES = {
+    "glutenscan": ("gc_gallery_caption_1", "gc_gallery_caption_2", "gc_gallery_caption_4",
+                   "gc_faq_15_answer", "gc_faq_19_answer"),
+    "glutenmaps": ("gm_tagline", "gm_gallery_caption_2", "gm_gallery_caption_3",
+                   "gm_gallery_caption_4", "gm_faq_7_answer", "gm_faq_11_answer",
+                   "gm_faq_12_answer", "gm_faq_4_answer"),
+}
+PRIVACY_APPS = {"privacy": "glutenscan", "gm_privacy": "glutenmaps"}
+
+
+def store_url(app: str, lang: str) -> str:
+    storefront = ("gb" if lang == "en" else lang) + "/" if app == "glutenscan" else ""
+    return f"https://apps.apple.com/{storefront}app/id{ASC_APP_IDS[app]}"
+
+
+def screenshot_language(lang: str) -> str:
+    return "nl" if lang == "nl" else "en"
+
+
+def structured_data(lang: str, page: str, strings: dict) -> str:
+    prefix = METADATA_PREFIXES[page]
+    url = page_url(lang, page)
+    description = strings[f"{prefix}_description"]
+    website_ref = {"@id": WEBSITE_ID}
+    person_ref = {"@id": PERSON_ID}
+    app_refs = {app: {"@id": f"{SITE}/{app}/#app"} for app in ASC_APP_IDS}
+    webpage = {
+        "@type": "ProfilePage" if page == "wie" else "WebPage",
+        "@id": f"{url}#webpage",
+        "url": url,
+        "name": strings[f"{prefix}_title"],
+        "description": description,
+        "inLanguage": lang,
+        "isPartOf": website_ref,
+    }
+    person = {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        "name": "Anton Wubben",
+        "url": page_url(DEFAULT, "wie"),
+        "sameAs": APPLE_DEVELOPER_PROFILE,
+    }
+    graph = [webpage]
+    if page == "home":
+        graph.extend(({
+            "@type": "WebSite",
+            "@id": WEBSITE_ID,
+            "name": "Anton Wubben",
+            "url": f"{SITE}/",
+            "description": {"@value": description, "@language": lang},
+            "inLanguage": LANGS,
+            "author": person_ref,
+            "publisher": person_ref,
+        }, person))
+        webpage.update(about=person_ref, mentions=list(app_refs.values()))
+    elif page == "wie":
+        person.update(
+            image=f"{SITE}/wie/anton.jpg",
+            description={"@value": strings["wie_subtitle"], "@language": lang},
+        )
+        graph.append(person)
+        webpage["mainEntity"] = person_ref
+    elif page in ASC_APP_IDS:
+        install = store_url(page, lang)
+        directory = f"{SITE}/{page}/"
+        graph.extend(({
+            "@type": "MobileApplication",
+            **app_refs[page],
+            "name": APP_NAMES[page],
+            "description": {"@value": description, "@language": lang},
+            "url": directory,
+            "identifier": ASC_APP_IDS[page],
+            "operatingSystem": "iOS",
+            "applicationCategory": "LifestyleApplication",
+            "author": person_ref,
+            "image": f"{directory}icon.png",
+            "screenshot": [f"{directory}screenshots/{screenshot_language(lang)}/{file}"
+                           for file in APP_SCREENSHOTS[page]],
+            "installUrl": install,
+            "inLanguage": LANGS,
+            "offers": {"@type": "Offer", "price": 0, "url": install},
+            "featureList": [{"@value": strings[key], "@language": lang}
+                            for key in APP_FEATURES[page]],
+        }, person))
+        webpage["mainEntity"] = app_refs[page]
+    else:
+        webpage["about"] = app_refs[PRIVACY_APPS[page]]
+
+    payload = json.dumps({"@context": "https://schema.org", "@graph": graph},
+                         ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    return '<script type="application/ld+json">' + payload.replace("<", r"\u003c") + "</script>"
+
+
 def metadata(lang: str, page: str, strings: dict) -> str:
     prefix = METADATA_PREFIXES[page]
     title = strings[f"{prefix}_title"]
@@ -216,6 +318,7 @@ def metadata(lang: str, page: str, strings: dict) -> str:
     lines = [f"<title>{escape(title, quote=False)}</title>", f'<meta name="description" content="{escape(description)}">']
     lines.extend(f'<meta property="og:{key}" content="{escape(value)}">' for key, value in open_graph)
     lines.extend(f'<meta name="twitter:{key}" content="{escape(value)}">' for key, value in twitter)
+    lines.append(structured_data(lang, page, strings))
     return "\n".join(lines)
 
 
@@ -278,9 +381,10 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
 
     s.update(
         metadata=metadata(lang, page, s),
-        gc_screenshot_language="nl" if lang == "nl" else "en",
-        gc_app_store_url=f"https://apps.apple.com/{'gb' if lang == 'en' else lang}/app/id6824628987",
-        gm_screenshot_language="nl" if lang == "nl" else "en",
+        gc_screenshot_language=screenshot_language(lang),
+        gc_app_store_url=store_url("glutenscan", lang),
+        gm_app_store_url=store_url("glutenmaps", lang),
+        gm_screenshot_language=screenshot_language(lang),
         product_faq=product_faq(page, s) if page in {"glutenscan", "glutenmaps"} else "",
         lang=lang,
         root=root,
@@ -314,7 +418,8 @@ def update_existing_html(html: str, lang: str, page: str, strings: dict, css_ver
     html = re.sub(r'^<link rel="canonical"[^>]*>\n', "", html, flags=re.MULTILINE)
     localized = strings[lang]
     replacements = (
-        (r'^<title>[^<]*</title>(?:\n<meta (?:name="description"|property="og:[^"]+"|name="twitter:[^"]+")[^>]*>)*',
+        (r'^<title>[^<]*</title>(?:\n<meta (?:name="description"|property="og:[^"]+"|name="twitter:[^"]+")[^>]*>)*'
+         r'(?:\n<script type="application/ld\+json">[^\n]*</script>)?',
          metadata(lang, page, localized)),
         (r'(?:^<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n)+',
          canonical(lang, page) + "\n" + alternates(page) + "\n"),
