@@ -1,0 +1,4 @@
+/* Zes afbeeldingen krijgen op grotere schermen twee rijen van drie. */
+@media (min-width: 601px) {
+  .app-screenshots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
