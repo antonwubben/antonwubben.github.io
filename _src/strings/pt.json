@@ -131,8 +131,6 @@
   "gc_steps_title": "Como funciona a Glutenscan",
   "gc_step_scan": "Digitaliza",
   "gc_step_scan_text": "Fotografa o código de barras ou a lista de ingredientes.",
-  "gc_step_check": "Verifica",
-  "gc_step_check_text": "A Glutenscan analisa a informação disponível sobre o produto.",
   "gc_step_result": "Vê o resultado",
   "gc_step_result_text": "Consulta o resultado e vê que ingredientes contribuíram para ele.",
   "gc_scan_image_alt": "A câmara da Glutenscan aponta para uma lista de ingredientes",

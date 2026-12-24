@@ -131,8 +131,6 @@
   "gc_steps_title": "Zo werkt Glutenscan",
   "gc_step_scan": "Scan",
   "gc_step_scan_text": "Fotografeer de barcode of ingrediëntenlijst.",
-  "gc_step_check": "Controleer",
-  "gc_step_check_text": "Glutenscan analyseert de beschikbare productinformatie.",
   "gc_step_result": "Bekijk",
   "gc_step_result_text": "Bekijk het resultaat en welke ingrediënten daarbij een rol spelen.",
   "gc_scan_image_alt": "De camera van Glutenscan gericht op een ingrediëntenlijst",

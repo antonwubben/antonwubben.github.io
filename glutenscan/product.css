@@ -18,11 +18,12 @@
 .steps h2, .download { text-align: center; }
 
 .steps ol {
-  margin: 38px 0 0;
+  max-width: 580px;
+  margin: 38px auto 0;
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(24px, 5vw, 64px);
 }
 
@@ -52,27 +53,6 @@
   width: 151.1%;
   left: -25.5%;
   top: -46%;
-}
-
-.step-analysis {
-  display: grid;
-  place-items: center;
-  color: var(--link);
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-}
-
-.step-analysis svg {
-  width: 29px;
-  height: 29px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .step h3 {
@@ -178,8 +158,6 @@
   .step:last-child { border-bottom: 0; }
   .step-visual { min-height: 0; margin: 0; }
   .phone-crop { width: 55px; }
-  .step-analysis { width: 49px; height: 49px; border-radius: 14px; }
-  .step-analysis svg { width: 24px; height: 24px; }
   .author { grid-template-columns: minmax(0, 1fr); }
   .author-photo { max-width: 168px; }
   .related { gap: 14px; align-items: start; }
