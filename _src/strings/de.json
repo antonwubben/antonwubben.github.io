@@ -28,7 +28,7 @@
   "gc_description": "Scanne Barcodes und Zutatenlisten mit dem iPhone und sieh, welche Zutaten Gluten enthalten könnten. GlutenScan ist kostenlos und erfordert weder Konto noch Abo.",
   "gc_icon_alt": "App-Symbol von Glutenscan",
   "gc_slogan": "Glutenfreies Produkt? Einfach scannen.",
-  "gc_tagline": "Scanne einen Barcode oder die Zutatenliste und sieh in wenigen Sekunden, ob ein Produkt Gluten enthält. Kostenlos und ohne Account.",
+  "gc_tagline": "Prüfe mit deinem iPhone, ob ein Produkt Gluten enthält. Scanne den Barcode oder die Zutatenliste und erhalte in wenigen Sekunden ein Ergebnis. Kostenlos und ohne Konto.",
   "gc_disclaimer": "Glutenscan ist ein Hilfsmittel und keine medizinische Beratung. Produktdaten können unvollständig oder veraltet sein. Prüfe im Zweifel oder bei Zöliakie immer die Verpackung.",
   "gc_download": "Im App Store laden",
   "gc_privacy_button": "Datenschutz",
@@ -79,7 +79,7 @@
   "gm_title": "GlutenMaps – Glutenfreie Restaurants in der Nähe finden",
   "gm_description": "Finde glutenfreie Restaurants in deiner Nähe oder im Urlaub. Vergleiche Erfahrungsberichte und prüfe Restaurant-Websites mit KI. Kostenlos und ohne GlutenMaps-Konto.",
   "gm_icon_alt": "App-Symbol von Glutenmaps",
-  "gm_tagline": "Entdecke glutenfreie und andere Restaurants auf der Karte – auch wenn ihr Glutenfrei-Status noch unbekannt ist. Durchsuche mit einem Klick die Google-Bewertungen aller sichtbaren Restaurants gleichzeitig nach glutenfreien Erfahrungen.",
+  "gm_tagline": "Finde glutenfreie Restaurants in deiner Nähe, vergleiche Erfahrungsberichte und prüfe Websites mit Apple Intelligence. Kostenlos und ohne Konto.",
   "gm_subtitle": "Glutenfreie Orte, die andere Apps übersehen.",
   "gm_f1_h3": "Mehr Orte entdecken",
   "gm_f1_p": "Finde bekannte glutenfreie Orte und andere Restaurants in deiner Nähe oder rund um jeden gesuchten Ort.",
@@ -127,7 +127,5 @@
   "pv_ads_p": "Glutenscan kann auf der Ergebnisseite Werbung von Google AdMob und einen eigenen Glutenmaps-Banner anzeigen. Werbung auf der Ergebnisseite lässt sich in den App-Einstellungen ausschalten. Bei Werbeanfragen kann Google Daten wie IP-Adresse, Gerätekennungen, aus der IP-Adresse abgeleiteten ungefähren Standort, Werbeinteraktionen und Diagnosedaten für Werbung, Messung, Betrugsprävention und die Verbesserung seiner Dienste verarbeiten. Je nach Ihren Entscheidungen und Einstellungen kann Werbung personalisiert sein. Wo erforderlich, fragt eine Datenschutzmeldung nach Ihrer Entscheidung; erforderliche Datenschutzoptionen können Sie unter Einstellungen → Werbung ändern. Weitere Informationen: https://policies.google.com/technologies/partner-sites",
   "pv_description": "Erfahre, wie GlutenScan Fotos auf dem iPhone verarbeitet, welche Daten an Produktdatenbanken gehen und was für Werbung und den Scanverlauf gilt.",
   "gp_description": "Erfahre, wie GlutenMaps Standort, iCloud, Google-Suchen und Website-Prüfungen nutzt und was bei der freiwilligen Anmeldung bei OpenStreetMap zu beachten ist.",
-  "home_h1": "Kostenlose Apps für den glutenfreien Alltag",
-  "gc_heading_topic": "Lebensmittel auf Gluten prüfen",
-  "gm_heading_topic": "Glutenfreie Restaurants finden"
+  "home_h1": "Kostenlose Apps für den glutenfreien Alltag"
 }

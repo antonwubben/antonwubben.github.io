@@ -28,7 +28,7 @@
   "gc_description": "Scan barcodes and ingredient lists with GlutenScan to see which ingredients may contain gluten. Free on iPhone, with no account or subscription needed.",
   "gc_icon_alt": "Glutenscan app icon",
   "gc_slogan": "Gluten-free product? Just scan it.",
-  "gc_tagline": "Scan a barcode or ingredients list and find out in seconds whether a product contains gluten. Free, with no account.",
+  "gc_tagline": "Use your iPhone to check whether a product contains gluten. Scan the barcode or ingredient list to get a result in seconds. Free, with no account needed.",
   "gc_disclaimer": "Glutenscan is a tool, not medical advice. Product data may be incomplete or out of date. If in doubt, or if you have coeliac disease, always check the packaging.",
   "gc_download": "Download on the App Store",
   "gc_privacy_button": "Privacy policy",
@@ -79,7 +79,7 @@
   "gm_title": "GlutenMaps – Find gluten-free restaurants nearby",
   "gm_description": "Find gluten-free restaurants near you or while travelling. Compare reviews and check restaurant websites with AI. Free, with no GlutenMaps account needed.",
   "gm_icon_alt": "Glutenmaps app icon",
-  "gm_tagline": "Find gluten-free restaurants and restaurants whose gluten-free status is still unknown. With one click, check the reviews of all restaurants visible on the map at once for gluten-free experiences.",
+  "gm_tagline": "Find gluten-free restaurants nearby, compare reviews and check websites with Apple Intelligence. Free, with no account needed.",
   "gm_subtitle": "Gluten-free places that other apps miss.",
   "gm_f1_h3": "Discover more places",
   "gm_f1_p": "Find known gluten-free places and restaurants with unknown status nearby or around any location you search.",
@@ -127,7 +127,5 @@
   "pv_ads_p": "Glutenscan may display Google AdMob advertisements and its own Glutenmaps banner on the result page. You can turn off result-page advertisements in the app settings. When ads are requested, Google may process information such as your IP address, device identifiers, approximate location derived from your IP address, ad interactions and diagnostic data for advertising, measurement, fraud prevention and service improvement. Depending on your choices and settings, ads may be personalised. Where required, a privacy message asks for your choices; when privacy options are required, you can change them under Settings → Advertisements. More information: https://policies.google.com/technologies/partner-sites",
   "pv_description": "Learn how GlutenScan processes photos on your iPhone, what it sends to product databases and how the app handles ads and the history of your product checks.",
   "gp_description": "Learn how GlutenMaps uses location, iCloud, Google searches and website checks, and what happens if you sign in to OpenStreetMap to contribute.",
-  "home_h1": "Free apps for gluten-free living",
-  "gc_heading_topic": "Check products for gluten",
-  "gm_heading_topic": "Find gluten-free restaurants"
+  "home_h1": "Free apps for gluten-free living"
 }

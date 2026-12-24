@@ -158,10 +158,6 @@ SOCIAL_LOCALES = {
     "it": "it_IT",
     "pt": "pt_PT",
 }
-PRODUCT_HEADINGS = {
-    "glutenscan": ("GlutenScan", "gc_heading_topic"),
-    "glutenmaps": ("GlutenMaps", "gm_heading_topic"),
-}
 SOCIAL_IMAGES = {
     "home": ("wie/anton.jpg", "wie_portrait_alt"),
     "wie": ("wie/anton.jpg", "wie_portrait_alt"),
@@ -204,10 +200,6 @@ def metadata(lang: str, page: str, strings: dict) -> str:
     return "\n".join(lines)
 
 
-def product_heading(page: str, strings: dict) -> str:
-    brand, topic_key = PRODUCT_HEADINGS[page]
-    return f'<h1>{brand} <span class="heading-topic">{escape(strings[topic_key])}</span></h1>'
-
 
 def render(lang: str, page: str, templates: dict, strings: dict) -> str:
     here = page_path(lang, page)
@@ -248,7 +240,6 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
 
     s.update(
         metadata=metadata(lang, page, s),
-        product_heading=product_heading(page, s) if page in PRODUCT_HEADINGS else "",
         lang=lang,
         root=root,
         canonical=canonical(lang, page),
@@ -290,8 +281,11 @@ def update_existing_html(html: str, lang: str, page: str, strings: dict, css_ver
         (r'(?<=style\.css\?v=)[a-f0-9]+(?=")', css_version),
     )
     if page == "glutenmaps":
-        replacements += ((r'<h1>[^<]*(?:<span class="heading-topic">[^<]*</span>)?</h1>',
-                          product_heading(page, localized)),)
+        replacements += (
+            (r'<h1>[^<]*(?:<span class="heading-topic">[^<]*</span>)?</h1>', "<h1>GlutenMaps</h1>"),
+            (r'(?<=</p>\n    )<p>[^<]*</p>(?=\n\n    <div class="actions">)',
+             f'<p>{escape(localized["gm_tagline"])}</p>'),
+        )
     else:
         replacements += ((r'<h1>[^<]*</h1>', f'<h1>{escape(localized["gp_h1"])}</h1>'),)
     for pattern, replacement in replacements:

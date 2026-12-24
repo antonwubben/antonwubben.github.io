@@ -28,7 +28,7 @@
   "gc_description": "Scansiona codici a barre e liste degli ingredienti con l’iPhone per scoprire quali ingredienti potrebbero contenere glutine. Gratis, senza account né abbonamento.",
   "gc_icon_alt": "Icona dell'app Glutenscan",
   "gc_slogan": "Prodotto senza glutine? Basta scansionarlo.",
-  "gc_tagline": "Scansiona un codice a barre o l’elenco degli ingredienti e scopri in pochi secondi se un prodotto contiene glutine. Gratis, senza account.",
+  "gc_tagline": "Controlla con il tuo iPhone se un prodotto contiene glutine. Scansiona il codice a barre o la lista degli ingredienti e ottieni un risultato in pochi secondi. Gratis, senza account.",
   "gc_disclaimer": "Glutenscan è uno strumento di supporto, non un parere medico. I dati dei prodotti possono essere incompleti o non aggiornati. In caso di dubbio o celiachia, controlla sempre la confezione.",
   "gc_download": "Scarica dall'App Store",
   "gc_privacy_button": "Informativa sulla privacy",
@@ -79,7 +79,7 @@
   "gm_title": "GlutenMaps – Trova ristoranti senza glutine vicino a te",
   "gm_description": "Trova ristoranti senza glutine vicino a te o in vacanza. Confronta le recensioni e controlla i siti dei locali con l’IA. Gratis e senza un account GlutenMaps.",
   "gm_icon_alt": "Icona dell'app Glutenmaps",
-  "gm_tagline": "Scopri sulla mappa ristoranti senza glutine e altri ristoranti, anche quando non è ancora noto se offrano opzioni senza glutine. Con un clic, cerca esperienze senza glutine nelle recensioni Google di tutti i ristoranti visibili.",
+  "gm_tagline": "Trova ristoranti senza glutine vicino a te, confronta le recensioni e controlla i siti web con Apple Intelligence. Gratis, senza account.",
   "gm_subtitle": "Posti senza glutine che altre app si perdono.",
   "gm_f1_h3": "Più posti da scoprire",
   "gm_f1_p": "Trova locali senza glutine già noti e altri ristoranti nelle vicinanze o intorno a qualsiasi località cercata.",
@@ -127,7 +127,5 @@
   "pv_ads_p": "Glutenscan può mostrare annunci Google AdMob e un banner Glutenmaps nella pagina dei risultati. Puoi disattivare gli annunci nella pagina dei risultati dalle impostazioni dell’app. Quando vengono richiesti annunci, Google può trattare dati come indirizzo IP, identificativi del dispositivo, posizione approssimativa ricavata dall’IP, interazioni con gli annunci e dati diagnostici per pubblicità, misurazione, prevenzione delle frodi e miglioramento dei servizi. In base alle tue scelte e impostazioni gli annunci possono essere personalizzati. Dove richiesto, un messaggio sulla privacy chiede le tue preferenze; se previste, puoi cambiarle in Impostazioni → Annunci. Ulteriori informazioni: https://policies.google.com/technologies/partner-sites",
   "pv_description": "Scopri come GlutenScan elabora le foto sull’iPhone, quali dati invia alle banche dati dei prodotti e come gestisce gli annunci e la cronologia delle scansioni.",
   "gp_description": "Scopri come GlutenMaps usa la posizione, iCloud, le ricerche su Google e i controlli dei siti, e come funziona l’accesso facoltativo a OpenStreetMap.",
-  "home_h1": "App gratuite per vivere senza glutine",
-  "gc_heading_topic": "Controlla se un prodotto contiene glutine",
-  "gm_heading_topic": "Trova ristoranti senza glutine"
+  "home_h1": "App gratuite per vivere senza glutine"
 }

@@ -28,7 +28,7 @@
   "gc_description": "Scannez les codes-barres et les listes d’ingrédients sur iPhone pour repérer les ingrédients susceptibles de contenir du gluten. Gratuit, sans compte ni abonnement.",
   "gc_icon_alt": "Icône de l'app Glutenscan",
   "gc_slogan": "Produit sans gluten ? Il suffit de le scanner.",
-  "gc_tagline": "Scannez un code-barres ou une liste d’ingrédients et découvrez en quelques secondes si un produit contient du gluten. Gratuit, sans compte.",
+  "gc_tagline": "Vérifiez avec votre iPhone si un produit contient du gluten. Scannez le code-barres ou la liste des ingrédients pour obtenir un résultat en quelques secondes. Gratuit, sans compte.",
   "gc_disclaimer": "Glutenscan est une aide, pas un avis médical. Les données produits peuvent être incomplètes ou périmées. En cas de doute ou de maladie cœliaque, vérifiez toujours l'emballage.",
   "gc_download": "Télécharger sur l'App Store",
   "gc_privacy_button": "Politique de confidentialité",
@@ -79,7 +79,7 @@
   "gm_title": "GlutenMaps – Trouvez où manger sans gluten près de vous",
   "gm_description": "Trouvez des restaurants sans gluten près de chez vous ou en voyage. Comparez les avis et vérifiez les sites des restaurants avec l’IA. Gratuit, sans compte GlutenMaps.",
   "gm_icon_alt": "Icône de l'app Glutenmaps",
-  "gm_tagline": "Repérez sur la carte les restaurants sans gluten et ceux dont le statut sans gluten reste inconnu. En un clic, faites analyser simultanément les avis de tous les restaurants visibles à la recherche d’expériences sans gluten.",
+  "gm_tagline": "Trouvez des restaurants sans gluten près de chez vous, comparez les avis et vérifiez les sites web avec Apple Intelligence. Gratuit, sans compte.",
   "gm_subtitle": "Des adresses sans gluten que les autres applis ignorent.",
   "gm_f1_h3": "Plus d’adresses à découvrir",
   "gm_f1_p": "Découvrez les adresses sans gluten connues et les restaurants au statut inconnu à proximité ou autour de tout lieu recherché.",
@@ -127,7 +127,5 @@
   "pv_ads_p": "Glutenscan peut afficher des publicités Google AdMob et une bannière Glutenmaps sur la page de résultat. Vous pouvez désactiver les publicités sur cette page dans les réglages de l’application. Lors des demandes publicitaires, Google peut traiter notamment votre adresse IP, des identifiants de l’appareil, une localisation approximative déduite de l’adresse IP, les interactions publicitaires et des données de diagnostic, pour diffuser et mesurer les publicités, prévenir la fraude et améliorer ses services. Les publicités peuvent être personnalisées selon vos choix et réglages. Si nécessaire, un message de confidentialité vous demande vos choix ; les options de confidentialité requises sont modifiables dans Réglages → Publicités. En savoir plus : https://policies.google.com/technologies/partner-sites",
   "pv_description": "Découvrez comment GlutenScan traite les photos sur votre iPhone, quelles données sont envoyées aux bases de produits et comment sont gérés l’historique et les annonces.",
   "gp_description": "Découvrez comment GlutenMaps utilise la localisation et iCloud, lance des recherches Google et vérifie des sites, et ce qu’implique la connexion à OpenStreetMap.",
-  "home_h1": "Des applis gratuites pour vivre sans gluten",
-  "gc_heading_topic": "Vérifier si un produit contient du gluten",
-  "gm_heading_topic": "Trouver des restaurants sans gluten"
+  "home_h1": "Des applis gratuites pour vivre sans gluten"
 }
