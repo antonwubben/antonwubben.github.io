@@ -7,6 +7,7 @@ Gebruik:  python3 _src/build.py
 """
 
 import json
+from html import escape
 import posixpath
 import re
 from xml.etree import ElementTree
@@ -140,6 +141,74 @@ def ext(url: str, text: str) -> str:
     return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
 
 
+METADATA_PREFIXES = {
+    "home": "home",
+    "wie": "wie",
+    "glutenscan": "gc",
+    "privacy": "pv",
+    "glutenmaps": "gm",
+    "gm_privacy": "gp",
+}
+SOCIAL_LOCALES = {
+    "nl": "nl_NL",
+    "en": "en_GB",
+    "de": "de_DE",
+    "es": "es_ES",
+    "fr": "fr_FR",
+    "it": "it_IT",
+    "pt": "pt_PT",
+}
+PRODUCT_HEADINGS = {
+    "glutenscan": ("GlutenScan", "gc_heading_topic"),
+    "glutenmaps": ("GlutenMaps", "gm_heading_topic"),
+}
+SOCIAL_IMAGES = {
+    "home": ("wie/anton.jpg", "wie_portrait_alt"),
+    "wie": ("wie/anton.jpg", "wie_portrait_alt"),
+    "glutenscan": ("glutenscan/icon.png", "gc_icon_alt"),
+    "privacy": ("glutenscan/icon.png", "gc_icon_alt"),
+    "glutenmaps": ("glutenmaps/icon.png", "gm_icon_alt"),
+    "gm_privacy": ("glutenmaps/icon.png", "gm_icon_alt"),
+}
+
+
+def metadata(lang: str, page: str, strings: dict) -> str:
+    prefix = METADATA_PREFIXES[page]
+    title = strings[f"{prefix}_title"]
+    description = strings[f"{prefix}_description"]
+    image_path, alt_key = SOCIAL_IMAGES[page]
+    image_url = f"{SITE}/{image_path}"
+    image_alt = strings[alt_key].replace("Glutenscan", "GlutenScan").replace("Glutenmaps", "GlutenMaps")
+
+    open_graph = [
+        ("title", title),
+        ("description", description),
+        ("type", "website"),
+        ("url", page_url(lang, page)),
+        ("site_name", "Anton Wubben"),
+        ("locale", SOCIAL_LOCALES[lang]),
+        *[("locale:alternate", SOCIAL_LOCALES[other]) for other in LANGS if other != lang],
+        ("image", image_url),
+        ("image:alt", image_alt),
+    ]
+    twitter = [
+        ("card", "summary"),
+        ("title", title),
+        ("description", description),
+        ("image", image_url),
+        ("image:alt", image_alt),
+    ]
+    lines = [f"<title>{escape(title, quote=False)}</title>", f'<meta name="description" content="{escape(description)}">']
+    lines.extend(f'<meta property="og:{key}" content="{escape(value)}">' for key, value in open_graph)
+    lines.extend(f'<meta name="twitter:{key}" content="{escape(value)}">' for key, value in twitter)
+    return "\n".join(lines)
+
+
+def product_heading(page: str, strings: dict) -> str:
+    brand, topic_key = PRODUCT_HEADINGS[page]
+    return f'<h1>{brand} <span class="heading-topic">{escape(strings[topic_key])}</span></h1>'
+
+
 def render(lang: str, page: str, templates: dict, strings: dict) -> str:
     here = page_path(lang, page)
     s = dict(strings[lang])
@@ -178,6 +247,8 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
     s["gp_osm_p"] = s["gp_osm_p"].replace("{osm}", ext("https://www.openstreetmap.org", "OpenStreetMap"))
 
     s.update(
+        metadata=metadata(lang, page, s),
+        product_heading=product_heading(page, s) if page in PRODUCT_HEADINGS else "",
         lang=lang,
         root=root,
         canonical=canonical(lang, page),
@@ -208,17 +279,27 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
 def update_existing_html(html: str, lang: str, page: str, strings: dict, css_version: str) -> str:
     """Ververs gedeelde onderdelen met behoud van de gepubliceerde pagina-inhoud."""
     html = re.sub(r'^<link rel="canonical"[^>]*>\n', "", html, flags=re.MULTILINE)
+    localized = strings[lang]
     replacements = (
+        (r'^<title>[^<]*</title>(?:\n<meta (?:name="description"|property="og:[^"]+"|name="twitter:[^"]+")[^>]*>)*',
+         metadata(lang, page, localized)),
         (r'(?:^<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n)+',
          canonical(lang, page) + "\n" + alternates(page) + "\n"),
         (r'<nav class="nav">.*?</nav>', nav(lang, page, strings).rstrip()),
         (r'<script>\n\(function \(\) \{.*?</script>', SCRIPT),
         (r'(?<=style\.css\?v=)[a-f0-9]+(?=")', css_version),
     )
+    if page == "glutenmaps":
+        replacements += ((r'<h1>[^<]*(?:<span class="heading-topic">[^<]*</span>)?</h1>',
+                          product_heading(page, localized)),)
+    else:
+        replacements += ((r'<h1>[^<]*</h1>', f'<h1>{escape(localized["gp_h1"])}</h1>'),)
     for pattern, replacement in replacements:
         html, count = re.subn(pattern, lambda _: replacement, html, flags=re.MULTILINE | re.DOTALL)
         if count != 1:
             raise ValueError(f"Verwacht één gedeeld HTML-onderdeel in {page_path(lang, page)}: {pattern}")
+    if page == "glutenmaps":
+        html = re.sub(r'(</?)h3(?=[\s>])', r'\1h2', html)
     return html
 
 

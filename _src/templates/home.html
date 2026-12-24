@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{home_title}}</title>
-<meta name="description" content="{{home_description}}">
+{{metadata}}
 <link rel="stylesheet" href="{{root}}style.css">
 <link rel="icon" href="{{root}}wie/anton-icon.png">
 {{canonical}}
@@ -15,6 +14,7 @@
 {{nav}}
 
 <main>
+  <h1 class="home-heading">{{home_h1}}</h1>
   <section class="tiles">
     <a class="tile" href="{{url_wie}}">
       <div class="icon" aria-hidden="true">
@@ -29,7 +29,7 @@
       <div class="icon" aria-hidden="true">
         <img src="{{root}}glutenscan/icon.png" alt="">
       </div>
-      <h2>Glutenscan</h2>
+      <h2>GlutenScan</h2>
       <p>{{home_tile_gc_text}}</p>
       <span class="more">{{home_tile_gc_more}}</span>
     </a>
@@ -38,7 +38,7 @@
       <div class="icon" aria-hidden="true">
         <img src="{{root}}glutenmaps/icon.png" alt="">
       </div>
-      <h2>Glutenmaps</h2>
+      <h2>GlutenMaps</h2>
       <p>{{home_tile_gm_text}}</p>
       <span class="more">{{home_tile_gc_more}}</span>
     </a>
