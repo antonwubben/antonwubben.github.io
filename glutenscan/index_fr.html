@@ -24,8 +24,8 @@
 <meta name="twitter:description" content="Scannez les codes-barres et les listes d’ingrédients sur iPhone pour repérer les ingrédients susceptibles de contenir du gluten. Gratuit, sans compte ni abonnement.">
 <meta name="twitter:image" content="https://antonwubben.nl/glutenscan/icon.png">
 <meta name="twitter:image:alt" content="Icône de l&#x27;app Glutenscan">
-<link rel="stylesheet" href="product.css?v=4">
-<link rel="stylesheet" href="../style.css?v=a94f53b9">
+<link rel="stylesheet" href="product.css?v=5">
+<link rel="stylesheet" href="../style.css?v=22c3be03">
 <link rel="icon" href="../glutenscan/icon.png">
 <link rel="canonical" href="https://antonwubben.nl/glutenscan/index_fr.html">
 <link rel="alternate" hreflang="nl" href="https://antonwubben.nl/glutenscan/index.html">
@@ -73,26 +73,26 @@
     <h2 id="gallery-title">Comment fonctionne Glutenscan</h2>
     <ul class="app-screenshots" role="list">
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/scan.jpg" alt="Scannez un code-barres ou une liste d’ingrédients avec la caméra de Glutenscan." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/scan.jpg" alt="Scannez un code-barres ou une liste d’ingrédients avec la caméra de Glutenscan." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Scannez un code-barres ou une liste d’ingrédients</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/resultaat.jpg" alt="Consultez immédiatement le résultat, son explication et les ingrédients." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/resultaat.jpg" alt="Consultez immédiatement le résultat, son explication et les ingrédients." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Consultez le résultat</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/uitleg.jpg" alt="Découvrez ce que signifient les résultats possibles et comment ils sont obtenus." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/uitleg.jpg" alt="Découvrez ce que signifient les résultats possibles et comment ils sont obtenus." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Comprenez comment le résultat a été obtenu</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/zoeken.jpg" alt="Recherchez un produit en saisissant son nom." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/zoeken.jpg" alt="Recherchez un produit en saisissant son nom." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Recherchez un produit</figcaption>
       </figure></li>
     </ul>
   </section>
 
   <section class="product-section author" aria-labelledby="author-title">
-    <img class="author-photo" src="../wie/anton.jpg" alt="Portrait d'Anton Wubben" width="512" height="512" loading="lazy">
+    <img class="author-photo image-reveal" src="../wie/anton.jpg" alt="Portrait d'Anton Wubben" width="512" height="512" loading="lazy">
     <div>
       <h2 id="author-title">Pourquoi j’ai créé Glutenscan</h2>
       <p>Je vis avec la maladie cœliaque depuis vingt ans. Et en vacances, je me retrouve encore régulièrement au supermarché, un emballage à la main, à chercher cet ingrédient précis. Souvent dans une autre langue.</p>
@@ -168,7 +168,7 @@
   </section>
 
   <section class="product-section related" aria-labelledby="related-title">
-    <img src="../glutenmaps/icon.png" alt="Icône de l'app Glutenmaps" width="72" height="72" loading="lazy">
+    <img class="image-reveal" src="../glutenmaps/icon.png" alt="Icône de l'app Glutenmaps" width="72" height="72" loading="lazy">
     <div>
       <h2 id="related-title">Et pour manger dehors sans gluten ?</h2>
       <p>Découvrez avec Glutenmaps des restaurants et d’autres adresses où manger, près de chez vous et à l’étranger.</p>
@@ -193,6 +193,24 @@
   document.querySelectorAll('.lang-links').forEach(function (fallback) {
     fallback.hidden = true;
   });
+
+  var images = document.querySelectorAll('.image-reveal');
+  if (!images.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Afbeeldingen onder de vouw draaien pas in zodra ze zichtbaar en geladen zijn.
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var target = entry.target;
+      observer.unobserve(target);
+      var image = target.matches('img') ? target : target.querySelector('img');
+      function reveal() { target.classList.add('is-visible'); }
+      if (image.complete) reveal();
+      else image.addEventListener('load', reveal, { once: true });
+    });
+  });
+  images.forEach(function (image) { observer.observe(image); });
 })();
 </script>
 </body>

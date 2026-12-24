@@ -47,6 +47,24 @@ SCRIPT = """<script>
   document.querySelectorAll('.lang-links').forEach(function (fallback) {
     fallback.hidden = true;
   });
+
+  var images = document.querySelectorAll('.image-reveal');
+  if (!images.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Afbeeldingen onder de vouw draaien pas in zodra ze zichtbaar en geladen zijn.
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var target = entry.target;
+      observer.unobserve(target);
+      var image = target.matches('img') ? target : target.querySelector('img');
+      function reveal() { target.classList.add('is-visible'); }
+      if (image.complete) reveal();
+      else image.addEventListener('load', reveal, { once: true });
+    });
+  });
+  images.forEach(function (image) { observer.observe(image); });
 })();
 </script>"""
 

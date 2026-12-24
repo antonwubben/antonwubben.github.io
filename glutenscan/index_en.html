@@ -24,8 +24,8 @@
 <meta name="twitter:description" content="Scan barcodes and ingredient lists with Glutenscan to see which ingredients may contain gluten. Free on iPhone, with no account or subscription needed.">
 <meta name="twitter:image" content="https://antonwubben.nl/glutenscan/icon.png">
 <meta name="twitter:image:alt" content="Glutenscan app icon">
-<link rel="stylesheet" href="product.css?v=4">
-<link rel="stylesheet" href="../style.css?v=a94f53b9">
+<link rel="stylesheet" href="product.css?v=5">
+<link rel="stylesheet" href="../style.css?v=22c3be03">
 <link rel="icon" href="../glutenscan/icon.png">
 <link rel="canonical" href="https://antonwubben.nl/glutenscan/index_en.html">
 <link rel="alternate" hreflang="nl" href="https://antonwubben.nl/glutenscan/index.html">
@@ -73,26 +73,26 @@
     <h2 id="gallery-title">How Glutenscan works</h2>
     <ul class="app-screenshots" role="list">
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/scan.jpg" alt="Scan a barcode or ingredient list with the Glutenscan camera." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/scan.jpg" alt="Scan a barcode or ingredient list with the Glutenscan camera." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Scan a barcode or ingredient list</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/resultaat.jpg" alt="See the result straight away, with an explanation and ingredients." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/resultaat.jpg" alt="See the result straight away, with an explanation and ingredients." width="1179" height="2556" loading="lazy"></div>
         <figcaption>See the result</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/uitleg.jpg" alt="Learn what each possible result means and why you got it." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/uitleg.jpg" alt="Learn what each possible result means and why you got it." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Understand why you got this result</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/zoeken.jpg" alt="Look up a product by typing its name." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/zoeken.jpg" alt="Look up a product by typing its name." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Look up a product</figcaption>
       </figure></li>
     </ul>
   </section>
 
   <section class="product-section author" aria-labelledby="author-title">
-    <img class="author-photo" src="../wie/anton.jpg" alt="Portrait of Anton Wubben" width="512" height="512" loading="lazy">
+    <img class="author-photo image-reveal" src="../wie/anton.jpg" alt="Portrait of Anton Wubben" width="512" height="512" loading="lazy">
     <div>
       <h2 id="author-title">Why I made Glutenscan</h2>
       <p>I’ve had coeliac disease for twenty years. When I’m on holiday, I still often find myself in a supermarket, packet in hand, looking for that one ingredient. Often in another language.</p>
@@ -168,7 +168,7 @@
   </section>
 
   <section class="product-section related" aria-labelledby="related-title">
-    <img src="../glutenmaps/icon.png" alt="Glutenmaps app icon" width="72" height="72" loading="lazy">
+    <img class="image-reveal" src="../glutenmaps/icon.png" alt="Glutenmaps app icon" width="72" height="72" loading="lazy">
     <div>
       <h2 id="related-title">Eating out gluten-free too?</h2>
       <p>Discover restaurants and other places to eat at home and abroad with Glutenmaps.</p>
@@ -193,6 +193,24 @@
   document.querySelectorAll('.lang-links').forEach(function (fallback) {
     fallback.hidden = true;
   });
+
+  var images = document.querySelectorAll('.image-reveal');
+  if (!images.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Afbeeldingen onder de vouw draaien pas in zodra ze zichtbaar en geladen zijn.
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var target = entry.target;
+      observer.unobserve(target);
+      var image = target.matches('img') ? target : target.querySelector('img');
+      function reveal() { target.classList.add('is-visible'); }
+      if (image.complete) reveal();
+      else image.addEventListener('load', reveal, { once: true });
+    });
+  });
+  images.forEach(function (image) { observer.observe(image); });
 })();
 </script>
 </body>

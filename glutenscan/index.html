@@ -24,8 +24,8 @@
 <meta name="twitter:description" content="Scan gratis barcodes en ingrediëntenlijsten op gluten met je iPhone. Ontdek welke ingrediënten mogelijk gluten bevatten. Zonder account of abonnement.">
 <meta name="twitter:image" content="https://antonwubben.nl/glutenscan/icon.png">
 <meta name="twitter:image:alt" content="App-icoon van Glutenscan">
-<link rel="stylesheet" href="product.css?v=4">
-<link rel="stylesheet" href="../style.css?v=a94f53b9">
+<link rel="stylesheet" href="product.css?v=5">
+<link rel="stylesheet" href="../style.css?v=22c3be03">
 <link rel="icon" href="../glutenscan/icon.png">
 <link rel="canonical" href="https://antonwubben.nl/glutenscan/index.html">
 <link rel="alternate" hreflang="nl" href="https://antonwubben.nl/glutenscan/index.html">
@@ -73,26 +73,26 @@
     <h2 id="gallery-title">Zo werkt Glutenscan</h2>
     <ul class="app-screenshots" role="list">
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/nl/scan.jpg" alt="Scan een barcode of ingrediëntenlijst met de camera van Glutenscan." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/nl/scan.jpg" alt="Scan een barcode of ingrediëntenlijst met de camera van Glutenscan." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Scan een barcode of ingrediëntenlijst</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/nl/resultaat.jpg" alt="Zie meteen het resultaat, met uitleg en ingrediënten." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/nl/resultaat.jpg" alt="Zie meteen het resultaat, met uitleg en ingrediënten." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Bekijk het resultaat</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/nl/uitleg.jpg" alt="Bekijk wat de mogelijke resultaten betekenen en waarom je die krijgt." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/nl/uitleg.jpg" alt="Bekijk wat de mogelijke resultaten betekenen en waarom je die krijgt." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Lees waarom je dit resultaat krijgt</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/nl/zoeken.jpg" alt="Zoek zelf naar een product door de naam in te typen." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/nl/zoeken.jpg" alt="Zoek zelf naar een product door de naam in te typen." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Zoek zelf naar een product</figcaption>
       </figure></li>
     </ul>
   </section>
 
   <section class="product-section author" aria-labelledby="author-title">
-    <img class="author-photo" src="../wie/anton.jpg" alt="Portret van Anton Wubben" width="512" height="512" loading="lazy">
+    <img class="author-photo image-reveal" src="../wie/anton.jpg" alt="Portret van Anton Wubben" width="512" height="512" loading="lazy">
     <div>
       <h2 id="author-title">Waarom ik Glutenscan heb gemaakt</h2>
       <p>Al twintig jaar heb ik coeliakie. En nog steeds sta ik op vakantie regelmatig in de supermarkt met een verpakking in mijn handen, op zoek naar dat ene ingrediënt. Vaak in een andere taal.</p>
@@ -168,7 +168,7 @@
   </section>
 
   <section class="product-section related" aria-labelledby="related-title">
-    <img src="../glutenmaps/icon.png" alt="App-icoon van Glutenmaps" width="72" height="72" loading="lazy">
+    <img class="image-reveal" src="../glutenmaps/icon.png" alt="App-icoon van Glutenmaps" width="72" height="72" loading="lazy">
     <div>
       <h2 id="related-title">Ook glutenvrij uit eten?</h2>
       <p>Ontdek met Glutenmaps restaurants en andere eetgelegenheden in binnen- en buitenland.</p>
@@ -193,6 +193,24 @@
   document.querySelectorAll('.lang-links').forEach(function (fallback) {
     fallback.hidden = true;
   });
+
+  var images = document.querySelectorAll('.image-reveal');
+  if (!images.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Afbeeldingen onder de vouw draaien pas in zodra ze zichtbaar en geladen zijn.
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var target = entry.target;
+      observer.unobserve(target);
+      var image = target.matches('img') ? target : target.querySelector('img');
+      function reveal() { target.classList.add('is-visible'); }
+      if (image.complete) reveal();
+      else image.addEventListener('load', reveal, { once: true });
+    });
+  });
+  images.forEach(function (image) { observer.observe(image); });
 })();
 </script>
 </body>

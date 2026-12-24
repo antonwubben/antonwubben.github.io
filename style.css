@@ -403,7 +403,8 @@ button[type="submit"] {
 .tile .icon,
 .hero .app-icon,
 .portrait,
-.feature .symbol {
+.feature .symbol,
+.image-reveal.is-visible {
   animation: flip-in 4.2s both;
   animation-delay: 0.1s;
   backface-visibility: hidden;
@@ -421,7 +422,8 @@ button[type="submit"] {
   .tile .icon,
   .hero .app-icon,
   .portrait,
-  .feature .symbol { animation: none; }
+  .feature .symbol,
+  .image-reveal.is-visible { animation: none; }
   .tile, .button { transition: none; }
 }
 

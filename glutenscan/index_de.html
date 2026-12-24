@@ -24,8 +24,8 @@
 <meta name="twitter:description" content="Scanne Barcodes und Zutatenlisten mit dem iPhone und sieh, welche Zutaten Gluten enthalten könnten. Glutenscan ist kostenlos und erfordert weder Konto noch Abo.">
 <meta name="twitter:image" content="https://antonwubben.nl/glutenscan/icon.png">
 <meta name="twitter:image:alt" content="App-Symbol von Glutenscan">
-<link rel="stylesheet" href="product.css?v=4">
-<link rel="stylesheet" href="../style.css?v=a94f53b9">
+<link rel="stylesheet" href="product.css?v=5">
+<link rel="stylesheet" href="../style.css?v=22c3be03">
 <link rel="icon" href="../glutenscan/icon.png">
 <link rel="canonical" href="https://antonwubben.nl/glutenscan/index_de.html">
 <link rel="alternate" hreflang="nl" href="https://antonwubben.nl/glutenscan/index.html">
@@ -73,26 +73,26 @@
     <h2 id="gallery-title">So funktioniert Glutenscan</h2>
     <ul class="app-screenshots" role="list">
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/scan.jpg" alt="Scanne einen Barcode oder eine Zutatenliste mit der Glutenscan-Kamera." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/scan.jpg" alt="Scanne einen Barcode oder eine Zutatenliste mit der Glutenscan-Kamera." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Scanne einen Barcode oder eine Zutatenliste</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/resultaat.jpg" alt="Sieh sofort das Ergebnis mit Erklärung und Zutaten." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/resultaat.jpg" alt="Sieh sofort das Ergebnis mit Erklärung und Zutaten." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Sieh dir das Ergebnis an</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/uitleg.jpg" alt="Erfahre, was die möglichen Ergebnisse bedeuten und wie sie zustande kommen." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/uitleg.jpg" alt="Erfahre, was die möglichen Ergebnisse bedeuten und wie sie zustande kommen." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Erfahre, wie das Ergebnis zustande kommt</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenscan"><img src="screenshots/en/zoeken.jpg" alt="Suche nach einem Produkt, indem du seinen Namen eingibst." width="1179" height="2556" loading="lazy"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/zoeken.jpg" alt="Suche nach einem Produkt, indem du seinen Namen eingibst." width="1179" height="2556" loading="lazy"></div>
         <figcaption>Suche selbst nach einem Produkt</figcaption>
       </figure></li>
     </ul>
   </section>
 
   <section class="product-section author" aria-labelledby="author-title">
-    <img class="author-photo" src="../wie/anton.jpg" alt="Porträt von Anton Wubben" width="512" height="512" loading="lazy">
+    <img class="author-photo image-reveal" src="../wie/anton.jpg" alt="Porträt von Anton Wubben" width="512" height="512" loading="lazy">
     <div>
       <h2 id="author-title">Warum ich Glutenscan entwickelt habe</h2>
       <p>Seit zwanzig Jahren habe ich Zöliakie. Und noch immer stehe ich im Urlaub regelmäßig im Supermarkt, mit einer Packung in der Hand, und suche nach dieser einen Zutat. Oft in einer anderen Sprache.</p>
@@ -168,7 +168,7 @@
   </section>
 
   <section class="product-section related" aria-labelledby="related-title">
-    <img src="../glutenmaps/icon.png" alt="App-Symbol von Glutenmaps" width="72" height="72" loading="lazy">
+    <img class="image-reveal" src="../glutenmaps/icon.png" alt="App-Symbol von Glutenmaps" width="72" height="72" loading="lazy">
     <div>
       <h2 id="related-title">Auch glutenfrei essen gehen?</h2>
       <p>Entdecke mit Glutenmaps Restaurants und andere Lokale im In- und Ausland.</p>
@@ -193,6 +193,24 @@
   document.querySelectorAll('.lang-links').forEach(function (fallback) {
     fallback.hidden = true;
   });
+
+  var images = document.querySelectorAll('.image-reveal');
+  if (!images.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Afbeeldingen onder de vouw draaien pas in zodra ze zichtbaar en geladen zijn.
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var target = entry.target;
+      observer.unobserve(target);
+      var image = target.matches('img') ? target : target.querySelector('img');
+      function reveal() { target.classList.add('is-visible'); }
+      if (image.complete) reveal();
+      else image.addEventListener('load', reveal, { once: true });
+    });
+  });
+  images.forEach(function (image) { observer.observe(image); });
 })();
 </script>
 </body>

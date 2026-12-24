@@ -37,33 +37,30 @@
   width: 100%;
   max-width: 154px;
   margin: 0 auto;
-  aspect-ratio: 0.48;
+  aspect-ratio: 268 / 561;
   border-radius: 17% / 8%;
   box-shadow: 0 7px 20px rgb(0 0 0 / 12%);
 }
 
-/* Behoud het echte appscherm en laat de App Store-omlijsting buiten beeld. */
+/* Beide App Store-sets gebruiken dezelfde telefoonpositie.
+   Neem de volledige toestelrand mee en laat de groene omlijsting weg. */
 .app-screenshot-frame img {
   position: absolute;
   display: block;
   max-width: none;
   height: auto;
-  width: var(--screenshot-width);
-  left: var(--screenshot-left);
-  top: var(--screenshot-top);
+  width: 149.254%;
+  left: -24.627%;
+  top: -44.92%;
 }
 
-.app-screenshot-frame--glutenscan {
-  --screenshot-width: 153%;
-  --screenshot-left: -26.5%;
-  --screenshot-top: -46%;
-}
-
-.app-screenshot-frame--glutenmaps {
-  aspect-ratio: 0.466;
-  --screenshot-width: 158%;
-  --screenshot-left: -29%;
-  --screenshot-top: -48.2%;
+.app-screenshot-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid #202022;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .app-screenshots figcaption {

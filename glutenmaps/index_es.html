@@ -24,9 +24,9 @@
 <meta name="twitter:description" content="Encuentra restaurantes, cafeterías y tiendas sin gluten cerca de ti o de viaje. Consulta reseñas de varios restaurantes a la vez. Gratis, sin cuenta de Glutenmaps.">
 <meta name="twitter:image" content="https://antonwubben.nl/glutenmaps/icon.png">
 <meta name="twitter:image:alt" content="Icono de la app Glutenmaps">
-<link rel="stylesheet" href="../glutenscan/product.css?v=4">
+<link rel="stylesheet" href="../glutenscan/product.css?v=5">
 <link rel="stylesheet" href="gallery.css">
-<link rel="stylesheet" href="../style.css?v=a94f53b9">
+<link rel="stylesheet" href="../style.css?v=22c3be03">
 <link rel="icon" href="../glutenmaps/icon.png">
 <link rel="canonical" href="https://antonwubben.nl/glutenmaps/index_es.html">
 <link rel="alternate" hreflang="nl" href="https://antonwubben.nl/glutenmaps/index.html">
@@ -74,34 +74,34 @@
     <h2 id="gallery-title">Cómo funciona Glutenmaps</h2>
     <ul class="app-screenshots" role="list">
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenmaps"><img src="screenshots/en/01.webp" alt="Sitios sin gluten que otras apps pasan por alto, en el mapa de Glutenmaps." width="600" height="1301" loading="lazy" decoding="async"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/01.webp" alt="Sitios sin gluten que otras apps pasan por alto, en el mapa de Glutenmaps." width="600" height="1301" loading="lazy" decoding="async"></div>
         <figcaption>Descubre sitios sin gluten</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenmaps"><img src="screenshots/en/02.webp" alt="Encuentra sitios sin gluten cerca de ti en el mapa." width="600" height="1301" loading="lazy" decoding="async"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/02.webp" alt="Encuentra sitios sin gluten cerca de ti en el mapa." width="600" height="1301" loading="lazy" decoding="async"></div>
         <figcaption>Explora los sitios cercanos</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenmaps"><img src="screenshots/en/03.webp" alt="Compara varios sitios con un solo toque." width="600" height="1301" loading="lazy" decoding="async"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/03.webp" alt="Compara varios sitios con un solo toque." width="600" height="1301" loading="lazy" decoding="async"></div>
         <figcaption>Compara varios sitios a la vez</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenmaps"><img src="screenshots/en/04.webp" alt="Busca experiencias sin gluten en las reseñas." width="600" height="1301" loading="lazy" decoding="async"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/04.webp" alt="Busca experiencias sin gluten en las reseñas." width="600" height="1301" loading="lazy" decoding="async"></div>
         <figcaption>Lee experiencias sin gluten</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenmaps"><img src="screenshots/en/05.webp" alt="Consulta horarios, indicaciones y datos de contacto antes de ir." width="600" height="1301" loading="lazy" decoding="async"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/05.webp" alt="Consulta horarios, indicaciones y datos de contacto antes de ir." width="600" height="1301" loading="lazy" decoding="async"></div>
         <figcaption>Consulta horarios y cómo llegar</figcaption>
       </figure></li>
       <li><figure>
-        <div class="app-screenshot-frame app-screenshot-frame--glutenmaps"><img src="screenshots/en/06.webp" alt="Comparte información sobre opciones sin gluten en OpenStreetMap para ayudar a otras personas a descubrir sitios." width="600" height="1301" loading="lazy" decoding="async"></div>
+        <div class="app-screenshot-frame image-reveal"><img src="screenshots/en/06.webp" alt="Comparte información sobre opciones sin gluten en OpenStreetMap para ayudar a otras personas a descubrir sitios." width="600" height="1301" loading="lazy" decoding="async"></div>
         <figcaption>Ayuda a otros a descubrir nuevos sitios</figcaption>
       </figure></li>
     </ul>
   </section>
 
   <section class="product-section author" aria-labelledby="author-title">
-    <img class="author-photo" src="../wie/anton.jpg" alt="Retrato de Anton Wubben" width="512" height="512" loading="lazy">
+    <img class="author-photo image-reveal" src="../wie/anton.jpg" alt="Retrato de Anton Wubben" width="512" height="512" loading="lazy">
     <div>
       <h2 id="author-title">Por qué creé Glutenmaps</h2>
       <p>En vacaciones tenemos un ritual en casa. ¿Dónde cenamos esta noche? Mientras el resto de la familia ya está mirando la carta de un restaurante que tiene buena pinta, yo todavía estoy intentando averiguar si allí puedo comer algo.</p>
@@ -193,7 +193,7 @@
   </section>
 
   <section class="product-section related" aria-labelledby="related-title">
-    <img src="../glutenscan/icon.png" alt="Icono de la app Glutenscan" width="72" height="72" loading="lazy">
+    <img class="image-reveal" src="../glutenscan/icon.png" alt="Icono de la app Glutenscan" width="72" height="72" loading="lazy">
     <div>
       <h2 id="related-title">¿También haces la compra sin gluten?</h2>
       <p>Comprueba si un producto tiene gluten con GlutenScan, escaneando su código de barras o lista de ingredientes.</p>
@@ -217,6 +217,24 @@
   document.querySelectorAll('.lang-links').forEach(function (fallback) {
     fallback.hidden = true;
   });
+
+  var images = document.querySelectorAll('.image-reveal');
+  if (!images.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Afbeeldingen onder de vouw draaien pas in zodra ze zichtbaar en geladen zijn.
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var target = entry.target;
+      observer.unobserve(target);
+      var image = target.matches('img') ? target : target.querySelector('img');
+      function reveal() { target.classList.add('is-visible'); }
+      if (image.complete) reveal();
+      else image.addEventListener('load', reveal, { once: true });
+    });
+  });
+  images.forEach(function (image) { observer.observe(image); });
 })();
 </script>
 </body>
