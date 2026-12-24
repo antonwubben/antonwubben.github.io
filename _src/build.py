@@ -3,16 +3,17 @@
 
 Bron: templates/*.html met {{sleutels}} en strings/<taal>.json met de teksten.
 
-Gebruik:  python3 docs/_src/build.py
+Gebruik:  python3 _src/build.py
 """
 
 import json
 import posixpath
 import re
+from xml.etree import ElementTree
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
-OUT = SRC.parent  # docs/
+OUT = SRC.parent
 SITE = "https://antonwubben.nl"
 
 LANGS = ["nl", "en", "de", "es", "fr", "it", "pt"]
@@ -33,35 +34,24 @@ GLOBE = (
     '<path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
 )
 
-# Onthoudt de gekozen taal en stuurt bij een eerste bezoek één keer door naar de taal van de browser,
-# net zoals de app de taal van het toestel overneemt. Daarna wint altijd de keuze in de taalkiezer.
+# De taalkiezer wijzigt de URL alleen na een expliciete keuze.
 SCRIPT = """<script>
 (function () {
-  // Bedankje tonen als het contactformulier zojuist is verstuurd (FormSubmit stuurt terug met ?sent=1).
   var sent = document.querySelector('.sent');
   if (sent && /[?&]sent=1/.test(location.search)) { sent.hidden = false; }
-  var key = 'lang', sels = document.querySelectorAll('.lang-switch select'), i;
-  function go(url, lang) { try { localStorage.setItem(key, lang); } catch (e) {} location.href = url; }
-  for (i = 0; i < sels.length; i++) {
-    sels[i].addEventListener('change', function () {
-      var o = this.options[this.selectedIndex]; go(o.value, o.getAttribute('data-lang'));
-    });
-  }
-  try {
-    // Een expliciet geopende privacypagina behoudt altijd haar eigen taal. Zo kan de app
-    // rechtstreeks naar het juiste beleid linken, ongeacht een eerdere websitekeuze.
-    var isPrivacyPage = /(?:^|\/)privacy(?:_[a-z]{2})?\.html$/.test(location.pathname);
-    if (!sels.length || isPrivacyPage || sessionStorage.getItem('langChecked')) return;
-    sessionStorage.setItem('langChecked', '1');
-    var current = document.documentElement.lang, wanted = localStorage.getItem(key);
-    if (!wanted) { wanted = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase(); }
-    if (wanted && wanted !== current) {
-      var o = sels[0].querySelector('option[data-lang="' + wanted + '"]');
-      if (o) location.replace(o.value);
-    }
-  } catch (e) {}
+  document.querySelectorAll('.lang-switch select').forEach(function (select) {
+    select.addEventListener('change', function () { location.href = this.value; });
+    select.closest('.lang-switch').hidden = false;
+  });
+  document.querySelectorAll('.lang-links').forEach(function (fallback) {
+    fallback.hidden = true;
+  });
 })();
 </script>"""
+
+# Deze gepubliceerde pagina's bevatten nieuwere product- en privacyteksten.
+# Gebruik hun HTML als bron totdat de teksten en templates gelijklopen.
+EXISTING_HTML_PAGES = {"glutenmaps", "gm_privacy"}
 
 
 def page_path(lang: str, page: str) -> str:
@@ -92,24 +82,35 @@ def load_strings() -> dict[str, dict[str, str]]:
 def lang_switch(lang: str, page: str, strings: dict, floating: bool = False) -> str:
     here = page_path(lang, page)
     options = []
+    links = []
     for other in LANGS:
+        href = relative(here, page_path(other, page))
+        name = strings[other]["lang_name"]
         selected = " selected" if other == lang else ""
-        options.append(
-            f'<option value="{relative(here, page_path(other, page))}" data-lang="{other}"{selected}>'
-            f'{strings[other]["lang_name"]}</option>'
-        )
+        current = ' aria-current="page"' if other == lang else ""
+        options.append(f'<option value="{href}"{selected}>{name}</option>')
+        links.append(f'<li><a href="{href}" lang="{other}" hreflang="{other}"{current}>{name}</a></li>')
     cls = "lang-switch floating" if floating else "lang-switch"
-    # Zichtbaar staat alleen de taalcode (NL, EN, ...), als gewone tekst zodat hij uitlijnt met de menulinks;
-    # in het menu zelf staan de voluit geschreven taalnamen. De echte keuzelijst ligt er onzichtbaar overheen.
+    label = strings[lang]["lang_label"]
     return (
-        f'<label class="{cls}">{GLOBE}<span>{lang.upper()}</span>'
-        f'<select aria-label="{strings[lang]["lang_label"]}">{"".join(options)}</select></label>'
+        f'<label class="{cls}" hidden>{GLOBE}<span>{lang.upper()}</span>'
+        f'<select aria-label="{label}">{"".join(options)}</select></label>'
+        f'<details class="lang-links"><summary aria-label="{label}">{GLOBE}<span>{lang.upper()}</span></summary>'
+        f'<ul>{"".join(links)}</ul></details>'
     )
 
 
+def page_url(lang: str, page: str) -> str:
+    return f"{SITE}/{page_path(lang, page)}"
+
+
+def canonical(lang: str, page: str) -> str:
+    return f'<link rel="canonical" href="{page_url(lang, page)}">'
+
+
 def alternates(page: str) -> str:
-    lines = [f'<link rel="alternate" hreflang="{lang}" href="{SITE}/{page_path(lang, page)}">' for lang in LANGS]
-    lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/{page_path(DEFAULT, page)}">')
+    lines = [f'<link rel="alternate" hreflang="{lang}" href="{page_url(lang, page)}">' for lang in LANGS]
+    lines.append(f'<link rel="alternate" hreflang="x-default" href="{page_url(DEFAULT, page)}">')
     return "\n".join(lines)
 
 
@@ -179,6 +180,7 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
     s.update(
         lang=lang,
         root=root,
+        canonical=canonical(lang, page),
         alternates=alternates(page),
         nav=nav(lang, page, strings),
         lang_switch_floating=lang_switch(lang, page, strings, floating=True),
@@ -189,7 +191,7 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
         url_glutenscan=relative(here, page_path(lang, "glutenscan")),
         url_privacy=relative(here, page_path(lang, "privacy")),
         url_gm_privacy=relative(here, page_path(lang, "gm_privacy")),
-        page_url=f"{SITE}/{here}",
+        page_url=page_url(lang, page),
     )
 
     html = templates[page]
@@ -203,17 +205,40 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
     return re.sub(r"\{\{(\w+)\}\}", sub, html)
 
 
+def update_existing_html(html: str, lang: str, page: str, strings: dict, css_version: str) -> str:
+    """Ververs gedeelde onderdelen met behoud van de gepubliceerde pagina-inhoud."""
+    html = re.sub(r'^<link rel="canonical"[^>]*>\n', "", html, flags=re.MULTILINE)
+    replacements = (
+        (r'(?:^<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n)+',
+         canonical(lang, page) + "\n" + alternates(page) + "\n"),
+        (r'<nav class="nav">.*?</nav>', nav(lang, page, strings).rstrip()),
+        (r'<script>\n\(function \(\) \{.*?</script>', SCRIPT),
+        (r'(?<=style\.css\?v=)[a-f0-9]+(?=")', css_version),
+    )
+    for pattern, replacement in replacements:
+        html, count = re.subn(pattern, lambda _: replacement, html, flags=re.MULTILINE | re.DOTALL)
+        if count != 1:
+            raise ValueError(f"Verwacht één gedeeld HTML-onderdeel in {page_path(lang, page)}: {pattern}")
+    return html
+
+
+def sitemap(paths: list[str]) -> str:
+    root = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for path in sorted(paths):
+        url = ElementTree.SubElement(root, "url")
+        ElementTree.SubElement(url, "loc").text = f"{SITE}/{path}"
+    ElementTree.indent(root, space="  ")
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ElementTree.tostring(root, encoding="unicode") + "\n"
+
+
 def main() -> None:
+    import hashlib
+
     strings = load_strings()
     templates = {page: (SRC / "templates" / f"{page}.html").read_text(encoding="utf-8") for page in PAGES}
-
-    # Versienummer achter style.css, afgeleid van de inhoud: na elke wijziging halen browsers de nieuwe
-    # stijl op in plaats van een oude kopie uit hun cache te gebruiken.
-    import hashlib
     css_version = hashlib.sha1((OUT / "style.css").read_bytes()).hexdigest()[:8]
-    templates = {page: html.replace("style.css\"", f"style.css?v={css_version}\"") for page, html in templates.items()}
+    templates = {page: html.replace('style.css"', f'style.css?v={css_version}"') for page, html in templates.items()}
 
-    # Controleer dat elke taal dezelfde sleutels heeft als het Nederlands.
     base = set(strings[DEFAULT])
     for lang in LANGS:
         missing = base - set(strings[lang])
@@ -221,23 +246,26 @@ def main() -> None:
         if missing or extra:
             raise SystemExit(f"{lang}.json: ontbreekt {sorted(missing)}, overbodig {sorted(extra)}")
 
-    # Verwijder oude taalmap-uitvoer. Vertalingen staan voortaan naast de Nederlandse bestanden
-    # met een suffix, bijvoorbeeld glutenscan/index_en.html.
-    import shutil
-    for lang in LANGS:
-        if lang != DEFAULT:
-            shutil.rmtree(OUT / lang, ignore_errors=True)
-
-    written = []
+    # Valideer en render alle pagina's voordat er bestaande uitvoer wordt vervangen.
+    output = {}
     for lang in LANGS:
         for page in PAGES:
-            target = OUT / page_path(lang, page)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(render(lang, page, templates, strings), encoding="utf-8")
-            written.append(target.relative_to(OUT).as_posix())
+            path = page_path(lang, page)
+            if page in EXISTING_HTML_PAGES:
+                current = (OUT / path).read_text(encoding="utf-8")
+                output[path] = update_existing_html(current, lang, page, strings, css_version)
+            else:
+                output[path] = render(lang, page, templates, strings)
 
-    print(f"{len(written)} pagina's geschreven:")
-    for path in written:
+    sitemap_xml = sitemap(list(output))
+    for path, html in output.items():
+        target = OUT / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")
+    (OUT / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+
+    print(f"{len(output)} pagina's geschreven:")
+    for path in output:
         print("  " + path)
 
 

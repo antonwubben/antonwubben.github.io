@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glutenscan – Anton Wubben</title>
 <meta name="description" content="A Glutenscan é uma app para iOS que mostra com uma foto se um produto contém glúten. Sem conta.">
-<link rel="stylesheet" href="../style.css?v=cc743a1a">
+<link rel="stylesheet" href="../style.css?v=22eea6d3">
 <link rel="icon" href="../glutenscan/icon.png">
+<link rel="canonical" href="https://antonwubben.nl/glutenscan/index_pt.html">
 <link rel="alternate" hreflang="nl" href="https://antonwubben.nl/glutenscan/index.html">
 <link rel="alternate" hreflang="en" href="https://antonwubben.nl/glutenscan/index_en.html">
 <link rel="alternate" hreflang="de" href="https://antonwubben.nl/glutenscan/index_de.html">
@@ -25,7 +26,7 @@
     <li><a href="../wie/index_pt.html">Quem é o Anton?</a></li>
     <li><a href="index_pt.html">Glutenscan</a></li>
     <li><a href="../glutenmaps/index_pt.html">Glutenmaps</a></li>
-    <li><label class="lang-switch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span><select aria-label="Idioma"><option value="index.html" data-lang="nl">Nederlands</option><option value="index_en.html" data-lang="en">English</option><option value="index_de.html" data-lang="de">Deutsch</option><option value="index_es.html" data-lang="es">Español</option><option value="index_fr.html" data-lang="fr">Français</option><option value="index_it.html" data-lang="it">Italiano</option><option value="index_pt.html" data-lang="pt" selected>Português</option></select></label></li>
+    <li><label class="lang-switch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span><select aria-label="Idioma"><option value="index.html">Nederlands</option><option value="index_en.html">English</option><option value="index_de.html">Deutsch</option><option value="index_es.html">Español</option><option value="index_fr.html">Français</option><option value="index_it.html">Italiano</option><option value="index_pt.html" selected>Português</option></select></label><details class="lang-links"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span></summary><ul><li><a href="index.html" lang="nl" hreflang="nl">Nederlands</a></li><li><a href="index_en.html" lang="en" hreflang="en">English</a></li><li><a href="index_de.html" lang="de" hreflang="de">Deutsch</a></li><li><a href="index_es.html" lang="es" hreflang="es">Español</a></li><li><a href="index_fr.html" lang="fr" hreflang="fr">Français</a></li><li><a href="index_it.html" lang="it" hreflang="it">Italiano</a></li><li><a href="index_pt.html" lang="pt" hreflang="pt" aria-current="page">Português</a></li></ul></details></li>
   </ul>
   <div class="nav-tools">
     <label for="menu-toggle" class="menu-button" aria-label="Menu"><span></span><span></span></label>
@@ -83,29 +84,15 @@
 
 <script>
 (function () {
-  // Bedankje tonen als het contactformulier zojuist is verstuurd (FormSubmit stuurt terug met ?sent=1).
   var sent = document.querySelector('.sent');
   if (sent && /[?&]sent=1/.test(location.search)) { sent.hidden = false; }
-  var key = 'lang', sels = document.querySelectorAll('.lang-switch select'), i;
-  function go(url, lang) { try { localStorage.setItem(key, lang); } catch (e) {} location.href = url; }
-  for (i = 0; i < sels.length; i++) {
-    sels[i].addEventListener('change', function () {
-      var o = this.options[this.selectedIndex]; go(o.value, o.getAttribute('data-lang'));
-    });
-  }
-  try {
-    // Een expliciet geopende privacypagina behoudt altijd haar eigen taal. Zo kan de app
-    // rechtstreeks naar het juiste beleid linken, ongeacht een eerdere websitekeuze.
-    var isPrivacyPage = /(?:^|\/)privacy(?:_[a-z]{2})?\.html$/.test(location.pathname);
-    if (!sels.length || isPrivacyPage || sessionStorage.getItem('langChecked')) return;
-    sessionStorage.setItem('langChecked', '1');
-    var current = document.documentElement.lang, wanted = localStorage.getItem(key);
-    if (!wanted) { wanted = ((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase(); }
-    if (wanted && wanted !== current) {
-      var o = sels[0].querySelector('option[data-lang="' + wanted + '"]');
-      if (o) location.replace(o.value);
-    }
-  } catch (e) {}
+  document.querySelectorAll('.lang-switch select').forEach(function (select) {
+    select.addEventListener('change', function () { location.href = this.value; });
+    select.closest('.lang-switch').hidden = false;
+  });
+  document.querySelectorAll('.lang-links').forEach(function (fallback) {
+    fallback.hidden = true;
+  });
 })();
 </script>
 </body>

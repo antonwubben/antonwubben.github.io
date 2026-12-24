@@ -459,3 +459,25 @@ footer.minimal { border-top: 0; justify-content: center; }
     min-width: 0;
   }
 }
+
+/* Taalkeuze met gewone links wanneer JavaScript niet draait. */
+.lang-switch[hidden] { display: none; }
+.lang-links { position: relative; }
+.lang-links summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
+.lang-links summary::-webkit-details-marker { display: none; }
+.lang-links summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.lang-links ul {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  list-style: none;
+  padding: 6px 12px;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.lang-links li { min-height: 32px; }
+@media (max-width: 600px) {
+  .lang-links ul { right: auto; }
+}
