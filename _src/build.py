@@ -10,6 +10,7 @@ import json
 from html import escape
 import posixpath
 import re
+from urllib.parse import parse_qsl, urlencode, urlsplit
 from xml.etree import ElementTree
 from pathlib import Path
 
@@ -97,6 +98,17 @@ def load_strings() -> dict[str, dict[str, str]]:
     return {lang: json.loads((SRC / "strings" / f"{lang}.json").read_text(encoding="utf-8")) for lang in LANGS}
 
 
+EVENT_POSITIONS = {"hero", "secondary_download", "footer", "cross_promotion", "homepage"}
+
+
+def event_attributes(event: str, lang: str, page: str, *, app: str = "", position: str = "", **extra) -> str:
+    """Geef vaste labels mee voor toekomstige meting, zonder iets te registreren."""
+    if position and position not in EVENT_POSITIONS:
+        raise ValueError(f"Onbekende meetpositie: {position}")
+    fields = {"event": event, "language": lang, "page": page, "app": app, "position": position, **extra}
+    return " ".join(f'data-{key.replace("_", "-")}="{escape(value)}"' for key, value in fields.items() if value)
+
+
 def lang_switch(lang: str, page: str, strings: dict, floating: bool = False) -> str:
     here = page_path(lang, page)
     options = []
@@ -106,13 +118,15 @@ def lang_switch(lang: str, page: str, strings: dict, floating: bool = False) -> 
         name = strings[other]["lang_name"]
         selected = " selected" if other == lang else ""
         current = ' aria-current="page"' if other == lang else ""
-        options.append(f'<option value="{href}"{selected}>{name}</option>')
-        links.append(f'<li><a href="{href}" lang="{other}" hreflang="{other}"{current}>{name}</a></li>')
+        options.append(f'<option value="{href}"{selected} data-target-language="{other}">{name}</option>')
+        event = event_attributes("language_change", lang, page, target_language=other)
+        links.append(f'<li><a href="{href}" lang="{other}" hreflang="{other}"{current} {event}>{name}</a></li>')
     cls = "lang-switch floating" if floating else "lang-switch"
     label = strings[lang]["lang_label"]
+    event = event_attributes("language_change", lang, page)
     return (
         f'<label class="{cls}" hidden>{GLOBE}<span>{lang.upper()}</span>'
-        f'<select aria-label="{label}">{"".join(options)}</select></label>'
+        f'<select aria-label="{label}" {event}>{"".join(options)}</select></label>'
         f'<details class="lang-links"><summary aria-label="{label}">{GLOBE}<span>{lang.upper()}</span></summary>'
         f'<ul>{"".join(links)}</ul></details>'
     )
@@ -189,6 +203,9 @@ WEBSITE_ID = f"{SITE}/#website"
 PERSON_ID = f"{SITE}/#person"
 APPLE_DEVELOPER_PROFILE = "https://apps.apple.com/nl/developer/anton-wubben/id6824628989"
 ASC_APP_IDS = {"glutenscan": "6824628987", "glutenmaps": "6830831651"}
+APPLE_PROVIDER_TOKEN = "129638031"
+APPLE_MEDIA_TYPE = "8"
+CAMPAIGN_APP_NAMES = {"glutenscan": "GlutenScan", "glutenmaps": "GlutenMaps"}
 APP_NAMES = {"glutenscan": "Glutenscan", "glutenmaps": "Glutenmaps"}
 APP_SCREENSHOTS = {
     "glutenscan": ("scan.jpg", "resultaat.jpg", "uitleg.jpg", "zoeken.jpg"),
@@ -207,6 +224,22 @@ PRIVACY_APPS = {"privacy": "glutenscan", "gm_privacy": "glutenmaps"}
 def store_url(app: str, lang: str) -> str:
     storefront = ("gb" if lang == "en" else lang) + "/" if app == "glutenscan" else ""
     return f"https://apps.apple.com/{storefront}app/id{ASC_APP_IDS[app]}"
+
+
+def campaign_url(app: str, lang: str = "", channel: str = "Website") -> str:
+    # De officiële link voor Glutenscan geeft HTTP 404 in de standaardstorefront.
+    # Gebruik voor de website de geverifieerde regionale bestemming met dezelfde campagne.
+    base = store_url(app, lang) if app == "glutenscan" and lang else (
+        f"https://apps.apple.com/app/apple-store/id{ASC_APP_IDS[app]}"
+    )
+    fields = {
+        "pt": APPLE_PROVIDER_TOKEN,
+        "ct": channel + CAMPAIGN_APP_NAMES[app],
+        "mt": APPLE_MEDIA_TYPE,
+    }
+    parts = urlsplit(base)
+    query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True) if key not in fields]
+    return parts._replace(query=urlencode([*query, *fields.items()])).geturl()
 
 
 def screenshot_language(lang: str) -> str:
@@ -323,7 +356,7 @@ def metadata(lang: str, page: str, strings: dict) -> str:
 
 
 
-def product_faq(page: str, strings: dict) -> str:
+def product_faq(lang: str, page: str, strings: dict) -> str:
     """Render the same native disclosure component on both product pages."""
     prefix = "gc" if page == "glutenscan" else "gm"
     question_key = re.compile(rf"{prefix}_faq_(\d+)_question")
@@ -332,8 +365,9 @@ def product_faq(page: str, strings: dict) -> str:
     for number in numbers:
         question = escape(strings[f"{prefix}_faq_{number}_question"])
         answer = escape(strings[f"{prefix}_faq_{number}_answer"])
+        event = event_attributes("faq_open", lang, page, app=page, faq=str(number))
         rows.append(
-            f'    <details>\n'
+            f'    <details {event}>\n'
             f'      <summary>{question}<span class="faq-indicator" aria-hidden="true"></span></summary>\n'
             f'      <p>{answer}</p>\n'
             f'    </details>'
@@ -382,10 +416,10 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
     s.update(
         metadata=metadata(lang, page, s),
         gc_screenshot_language=screenshot_language(lang),
-        gc_app_store_url=store_url("glutenscan", lang),
-        gm_app_store_url=store_url("glutenmaps", lang),
+        gc_app_store_url=escape(campaign_url("glutenscan", lang)),
+        gm_app_store_url=escape(campaign_url("glutenmaps", lang)),
         gm_screenshot_language=screenshot_language(lang),
-        product_faq=product_faq(page, s) if page in {"glutenscan", "glutenmaps"} else "",
+        product_faq=product_faq(lang, page, s) if page in {"glutenscan", "glutenmaps"} else "",
         lang=lang,
         root=root,
         canonical=canonical(lang, page),
@@ -401,6 +435,19 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
         url_gm_privacy=relative(here, page_path(lang, "gm_privacy")),
         page_url=page_url(lang, page),
     )
+
+    if page in ASC_APP_IDS:
+        other = "glutenmaps" if page == "glutenscan" else "glutenscan"
+        s.update(
+            view_event=event_attributes("product_page_view", lang, page, app=page),
+            hero_event=event_attributes("app_store_click", lang, page, app=page, position="hero"),
+            download_event=event_attributes("app_store_click", lang, page, app=page, position="secondary_download"),
+            related_event=event_attributes("cross_promotion_click", lang, page, app=other, position="cross_promotion"),
+            related_download_event=event_attributes("app_store_click", lang, page, app=other, position="cross_promotion"),
+        )
+    elif page == "home":
+        for app in ASC_APP_IDS:
+            s[f"{app}_tile_event"] = event_attributes("cross_promotion_click", lang, page, app=app, position="homepage")
 
     html = templates[page]
 
