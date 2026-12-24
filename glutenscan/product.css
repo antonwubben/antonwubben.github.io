@@ -1,0 +1,191 @@
+.product-section {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(44px, 7vw, 88px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.hero + .product-section { margin-top: 28px; }
+
+.product-section h2 {
+  margin: 0 0 28px;
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.steps h2, .download { text-align: center; }
+
+.steps ol {
+  margin: 38px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.step { min-width: 0; }
+
+.step-visual {
+  min-height: 224px;
+  display: grid;
+  place-items: center;
+  margin: 0 0 20px;
+}
+
+.phone-crop {
+  display: block;
+  position: relative;
+  width: 106px;
+  aspect-ratio: 137 / 287;
+  overflow: hidden;
+  border-radius: 17% / 8%;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .13);
+}
+
+.phone-crop img {
+  display: block;
+  position: absolute;
+  max-width: none;
+  width: 151.1%;
+  left: -25.5%;
+  top: -46%;
+}
+
+.step-analysis {
+  display: grid;
+  place-items: center;
+  color: var(--link);
+  width: 62px;
+  height: 62px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.step-analysis svg {
+  width: 29px;
+  height: 29px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  letter-spacing: -.018em;
+}
+
+.step-number {
+  margin-right: .4em;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.step p, .related p { color: var(--muted); margin: 0; }
+
+.author {
+  display: grid;
+  grid-template-columns: minmax(148px, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(26px, 6vw, 72px);
+}
+
+.author-photo {
+  display: block;
+  width: 100%;
+  max-width: 258px;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.author p { margin: 0 0 14px; }
+.author .signature { margin-top: 20px; font-weight: 600; }
+
+.faq { max-width: 720px; }
+
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-of-type { border-top: 1px solid var(--line); }
+
+.faq summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  padding: 15px 0;
+  font-weight: 600;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+
+.faq-indicator {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  color: var(--link);
+}
+
+.faq-indicator::before, .faq-indicator::after {
+  content: "";
+  grid-area: 1 / 1;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.faq-indicator::before { width: 12px; height: 2px; }
+.faq-indicator::after { width: 2px; height: 12px; transition: transform .18s ease; }
+.faq details[open] .faq-indicator::after { transform: scaleY(0); }
+.faq details p { margin: 0 32px 16px 0; color: var(--muted); }
+.faq .disclaimer { margin: 28px 0 0; text-align: left; }
+
+.download h2 { margin-bottom: 0; }
+.download .actions { margin-top: 20px; }
+
+.related {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+
+.related img { border-radius: 16px; }
+.related h2 { font-size: clamp(22px, 3.4vw, 30px); margin-bottom: 6px; }
+.related .availability { font-size: 14px; margin: 8px 0; }
+
+@media (max-width: 600px) {
+  .hero + .product-section { margin-top: 20px; }
+  .steps h2 { text-align: left; }
+  .steps ol { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 18px; }
+  .step {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    min-height: 114px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .step:last-child { border-bottom: 0; }
+  .step-visual { min-height: 0; margin: 0; }
+  .phone-crop { width: 55px; }
+  .step-analysis { width: 49px; height: 49px; border-radius: 14px; }
+  .step-analysis svg { width: 24px; height: 24px; }
+  .author { grid-template-columns: minmax(0, 1fr); }
+  .author-photo { max-width: 168px; }
+  .related { gap: 14px; align-items: start; }
+  .related img { width: 54px; height: 54px; border-radius: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-indicator::after { transition: none; }
+}

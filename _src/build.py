@@ -174,7 +174,9 @@ def metadata(lang: str, page: str, strings: dict) -> str:
     description = strings[f"{prefix}_description"]
     image_path, alt_key = SOCIAL_IMAGES[page]
     image_url = f"{SITE}/{image_path}"
-    image_alt = strings[alt_key].replace("Glutenscan", "GlutenScan").replace("Glutenmaps", "GlutenMaps")
+    image_alt = strings[alt_key].replace("Glutenmaps", "GlutenMaps")
+    if page == "privacy":
+        image_alt = image_alt.replace("Glutenscan", "GlutenScan")
 
     open_graph = [
         ("title", title),
@@ -240,6 +242,7 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
 
     s.update(
         metadata=metadata(lang, page, s),
+        gc_screenshot_language="nl" if lang == "nl" else "en",
         lang=lang,
         root=root,
         canonical=canonical(lang, page),
@@ -262,7 +265,7 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
         key = match.group(1)
         if key not in s:
             raise KeyError(f"Onbekende sleutel {{{{{key}}}}} in template {page} ({lang})")
-        return s[key]
+        return escape(s[key]) if key.startswith(("gc_step", "gc_author", "gc_faq", "gc_maps", "gc_result_image", "gc_scan_image", "gc_download_title")) else s[key]
 
     return re.sub(r"\{\{(\w+)\}\}", sub, html)
 

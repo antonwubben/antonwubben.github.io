@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GlutenScan – Scanner de gluten gratuit sur iPhone</title>
+<title>Glutenscan – Scanner de gluten gratuit sur iPhone</title>
 <meta name="description" content="Scannez les codes-barres et les listes d’ingrédients sur iPhone pour repérer les ingrédients susceptibles de contenir du gluten. Gratuit, sans compte ni abonnement.">
-<meta property="og:title" content="GlutenScan – Scanner de gluten gratuit sur iPhone">
+<meta property="og:title" content="Glutenscan – Scanner de gluten gratuit sur iPhone">
 <meta property="og:description" content="Scannez les codes-barres et les listes d’ingrédients sur iPhone pour repérer les ingrédients susceptibles de contenir du gluten. Gratuit, sans compte ni abonnement.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://antonwubben.nl/glutenscan/index_fr.html">
@@ -18,12 +18,13 @@
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:locale:alternate" content="pt_PT">
 <meta property="og:image" content="https://antonwubben.nl/glutenscan/icon.png">
-<meta property="og:image:alt" content="Icône de l&#x27;app GlutenScan">
+<meta property="og:image:alt" content="Icône de l&#x27;app Glutenscan">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="GlutenScan – Scanner de gluten gratuit sur iPhone">
+<meta name="twitter:title" content="Glutenscan – Scanner de gluten gratuit sur iPhone">
 <meta name="twitter:description" content="Scannez les codes-barres et les listes d’ingrédients sur iPhone pour repérer les ingrédients susceptibles de contenir du gluten. Gratuit, sans compte ni abonnement.">
 <meta name="twitter:image" content="https://antonwubben.nl/glutenscan/icon.png">
-<meta name="twitter:image:alt" content="Icône de l&#x27;app GlutenScan">
+<meta name="twitter:image:alt" content="Icône de l&#x27;app Glutenscan">
+<link rel="stylesheet" href="product.css">
 <link rel="stylesheet" href="../style.css?v=a94f53b9">
 <link rel="icon" href="../glutenscan/icon.png">
 <link rel="canonical" href="https://antonwubben.nl/glutenscan/index_fr.html">
@@ -55,7 +56,7 @@
 <main>
   <section class="hero">
     <img class="app-icon" src="../glutenscan/icon.png" alt="Icône de l'app Glutenscan" width="128" height="128">
-    <h1>GlutenScan</h1>
+    <h1>Glutenscan</h1>
     <p class="slogan">Produit sans gluten ? Il suffit de le scanner.</p>
     <p>Vérifiez avec votre iPhone si un produit contient du gluten. Scannez le code-barres ou la liste des ingrédients pour obtenir un résultat en quelques secondes. Gratuit, sans compte.</p>
 
@@ -68,33 +69,126 @@
     </div>
   </section>
 
-  <section class="features">
-    <div class="feature">
-      <div class="symbol" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-      </div>
-      <h2>Une photo suffit</h2>
-      <p>Scannez le code-barres ou la liste d’ingrédients. La reconnaissance s’effectue sur votre iPhone et vous obtenez une réponse en quelques secondes.</p>
-    </div>
+  <section class="product-section steps" aria-labelledby="how-title">
+    <h2 id="how-title">Comment fonctionne Glutenscan</h2>
+    <ol role="list">
+      <li class="step">
+        <div class="step-visual">
+          <span class="phone-crop"><img src="screenshots/en/scan.jpg" alt="La caméra de Glutenscan vise une liste d’ingrédients"></span>
+        </div>
+        <div>
+          <h3><span class="step-number">01</span>Scannez</h3>
+          <p>Photographiez le code-barres ou la liste des ingrédients.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-visual">
+          <span class="step-analysis" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 18H5V3h10l4 4v5M14 3v5h5M8 9h3m-3 4h4"/><circle cx="17" cy="16" r="3.5"/><path d="m19.5 18.5 2.5 2.5"/></svg>
+          </span>
+        </div>
+        <div>
+          <h3><span class="step-number">02</span>Vérifiez</h3>
+          <p>Glutenscan analyse les informations disponibles sur le produit.</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-visual">
+          <span class="phone-crop"><img src="screenshots/en/resultaat.jpg" alt="Un résultat dans Glutenscan, avec son explication et les ingrédients"></span>
+        </div>
+        <div>
+          <h3><span class="step-number">03</span>Consultez</h3>
+          <p>Consultez le résultat et les ingrédients qui ont joué un rôle.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
 
-    <div class="feature">
-      <div class="symbol" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-      </div>
-      <h2>Un verdict clair</h2>
-      <p>Sachez immédiatement si le produit est sans gluten ou non. Les ingrédients qui déterminent le résultat sont clairement indiqués.</p>
-    </div>
-
-    <div class="feature">
-      <div class="symbol" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      </div>
-      <h2>Rien à cacher</h2>
-      <p>Sans compte. Les photos restent sur votre iPhone. Les données produit proviennent d’Open Food Facts et d’USDA FoodData Central.</p>
+  <section class="product-section author" aria-labelledby="author-title">
+    <img class="author-photo" src="../wie/anton.jpg" alt="Portrait d'Anton Wubben" width="512" height="512" loading="lazy">
+    <div>
+      <h2 id="author-title">Pourquoi j’ai créé Glutenscan</h2>
+      <p>Je vis avec la maladie cœliaque depuis vingt ans. Il m’arrive encore souvent de me retrouver au supermarché, un emballage à la main, à chercher cet ingrédient précis. Surtout en vacances, quand l’étiquette est dans une autre langue.</p>
+      <p>Ma famille et mes amis rencontrent aussi ce problème. Qu’acheter quand on invite à dîner une personne cœliaque ?</p>
+      <p>Ma curiosité pour l’IA m’a poussé à chercher une manière plus simple de faire. C’est ainsi qu’est née Glutenscan.</p>
+      <p>J’ai créé cette appli pour moi-même et pour toutes les personnes qui se posent les mêmes questions. C’est pourquoi Glutenscan est gratuite et ne demande pas de compte.</p>
+      <p class="signature">Anton Wubben</p>
+      <a href="../wie/index_fr.html">En savoir plus sur Anton <span aria-hidden="true">›</span></a>
     </div>
   </section>
 
-  <p class="disclaimer">Glutenscan est une aide, pas un avis médical. Les données produits peuvent être incomplètes ou périmées. En cas de doute ou de maladie cœliaque, vérifiez toujours l'emballage.</p>
+  <section class="product-section faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions fréquentes</h2>
+    <details>
+      <summary>Qu’est-ce que Glutenscan ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Glutenscan est une appli iPhone qui vous aide à vérifier si un produit emballé contient du gluten et vous montre sur quelles informations repose le résultat.</p>
+    </details>
+    <details>
+      <summary>Comment vérifier si un produit contient du gluten ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Ouvrez la caméra dans Glutenscan et photographiez le code-barres ou la liste des ingrédients. Consultez ensuite le résultat, son explication et les ingrédients reconnus.</p>
+    </details>
+    <details>
+      <summary>Quelle différence entre scanner un code-barres et une liste d’ingrédients ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Avec un code-barres, Glutenscan cherche le produit dans une base de données. Si vous photographiez la liste des ingrédients, l’appli lit directement le texte sur l’emballage.</p>
+    </details>
+    <details>
+      <summary>Glutenscan fonctionne-t-elle à l’étranger ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Oui, vous pouvez scanner des codes-barres et des listes d’ingrédients à l’étranger. Le résultat dépend des données disponibles ou de la lisibilité de l’étiquette.</p>
+    </details>
+    <details>
+      <summary>Quelles langues Glutenscan prend-elle en charge ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>L’appli et la reconnaissance de texte prennent en charge le néerlandais, l’anglais, l’allemand, le français, l’espagnol, l’italien et le portugais.</p>
+    </details>
+    <details>
+      <summary>Glutenscan est-elle fiable ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Le résultat dépend de la qualité de la photo ou des données disponibles. Celles-ci peuvent être incomplètes ou obsolètes. En cas de doute, vérifiez toujours l’emballage.</p>
+    </details>
+    <details>
+      <summary>Glutenscan convient-elle aux personnes cœliaques ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Glutenscan peut vous aider à lire une étiquette. Le résultat ne garantit pas que le produit vous convient. Si vous êtes cœliaque, vérifiez toujours l’emballage.</p>
+    </details>
+    <details>
+      <summary>D’où viennent les données sur les produits ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Glutenscan cherche d’abord dans Open Food Facts. Si le code-barres est inconnu, l’appli interroge aussi USDA FoodData Central. Avec une photo de la liste d’ingrédients, elle lit l’emballage lui-même.</p>
+    </details>
+    <details>
+      <summary>Que deviennent mes photos ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Votre iPhone traite la photo sur l’appareil. Glutenscan ne la conserve ni ne l’envoie à un serveur. Pour chercher un produit, l’appli peut envoyer un code-barres ou un terme de recherche.</p>
+    </details>
+    <details>
+      <summary>Glutenscan est-elle entièrement gratuite ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Le téléchargement et les scans sont gratuits, sans compte ni abonnement. L’appli peut afficher des annonces. Vous pouvez laisser un pourboire au développeur via un achat intégré.</p>
+    </details>
+    <details>
+      <summary>Glutenscan existe-t-elle pour Android ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Glutenscan est disponible sur iPhone via l’App Store. Il n’existe pas de version Android.</p>
+    </details>
+    <details>
+      <summary>Qui a développé Glutenscan ?<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>Anton Wubben a créé Glutenscan à partir de sa propre expérience de la maladie cœliaque.</p>
+    </details>
+    <p class="disclaimer">Glutenscan est une aide, pas un avis médical. Les données produits peuvent être incomplètes ou périmées. En cas de doute ou de maladie cœliaque, vérifiez toujours l'emballage.</p>
+  </section>
+
+  <section class="product-section download" aria-labelledby="download-title">
+    <h2 id="download-title">Télécharger Glutenscan</h2>
+    <div class="actions">
+      <a class="button primary" href="https://apps.apple.com/app/id6824628987" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C5.9 6.8 4.2 7.8 3.3 9.4c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-3.5-1.3-3.5-4.7zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>
+        Télécharger sur l'App Store
+      </a>
+    </div>
+  </section>
+
+  <section class="product-section related" aria-labelledby="related-title">
+    <img src="../glutenmaps/icon.png" alt="Icône de l'app Glutenmaps" width="72" height="72" loading="lazy">
+    <div>
+      <h2 id="related-title">Et pour manger dehors sans gluten ?</h2>
+      <p>Découvrez avec GlutenMaps des restaurants et d’autres adresses où manger, près de chez vous et à l’étranger.</p>
+      <p class="availability"><a href="https://apps.apple.com/nl/app/glutenmaps-glutenvrije-plek/id6830831651">Disponible sur l’App Store</a></p>
+      <a href="../glutenmaps/index_fr.html">Découvrir GlutenMaps <span aria-hidden="true">›</span></a>
+    </div>
+  </section>
 </main>
 
 <footer class="minimal">

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{metadata}}
+<link rel="stylesheet" href="product.css">
 <link rel="stylesheet" href="{{root}}style.css">
 <link rel="icon" href="{{root}}glutenscan/icon.png">
 {{canonical}}
@@ -16,7 +17,7 @@
 <main>
   <section class="hero">
     <img class="app-icon" src="{{root}}glutenscan/icon.png" alt="{{gc_icon_alt}}" width="128" height="128">
-    <h1>GlutenScan</h1>
+    <h1>Glutenscan</h1>
     <p class="slogan">{{gc_slogan}}</p>
     <p>{{gc_tagline}}</p>
 
@@ -29,33 +30,126 @@
     </div>
   </section>
 
-  <section class="features">
-    <div class="feature">
-      <div class="symbol" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-      </div>
-      <h2>{{gc_f1_h3}}</h2>
-      <p>{{gc_f1_p}}</p>
-    </div>
+  <section class="product-section steps" aria-labelledby="how-title">
+    <h2 id="how-title">{{gc_steps_title}}</h2>
+    <ol role="list">
+      <li class="step">
+        <div class="step-visual">
+          <span class="phone-crop"><img src="screenshots/{{gc_screenshot_language}}/scan.jpg" alt="{{gc_scan_image_alt}}"></span>
+        </div>
+        <div>
+          <h3><span class="step-number">01</span>{{gc_step_scan}}</h3>
+          <p>{{gc_step_scan_text}}</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-visual">
+          <span class="step-analysis" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 18H5V3h10l4 4v5M14 3v5h5M8 9h3m-3 4h4"/><circle cx="17" cy="16" r="3.5"/><path d="m19.5 18.5 2.5 2.5"/></svg>
+          </span>
+        </div>
+        <div>
+          <h3><span class="step-number">02</span>{{gc_step_check}}</h3>
+          <p>{{gc_step_check_text}}</p>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-visual">
+          <span class="phone-crop"><img src="screenshots/{{gc_screenshot_language}}/resultaat.jpg" alt="{{gc_result_image_alt}}"></span>
+        </div>
+        <div>
+          <h3><span class="step-number">03</span>{{gc_step_result}}</h3>
+          <p>{{gc_step_result_text}}</p>
+        </div>
+      </li>
+    </ol>
+  </section>
 
-    <div class="feature">
-      <div class="symbol" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
-      </div>
-      <h2>{{gc_f2_h3}}</h2>
-      <p>{{gc_f2_p}}</p>
-    </div>
-
-    <div class="feature">
-      <div class="symbol" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-      </div>
-      <h2>{{gc_f3_h3}}</h2>
-      <p>{{gc_f3_p}}</p>
+  <section class="product-section author" aria-labelledby="author-title">
+    <img class="author-photo" src="{{root}}wie/anton.jpg" alt="{{wie_portrait_alt}}" width="512" height="512" loading="lazy">
+    <div>
+      <h2 id="author-title">{{gc_author_title}}</h2>
+      <p>{{gc_author_p1}}</p>
+      <p>{{gc_author_p2}}</p>
+      <p>{{gc_author_p3}}</p>
+      <p>{{gc_author_p4}}</p>
+      <p class="signature">Anton Wubben</p>
+      <a href="{{url_wie}}">{{gc_author_link}} <span aria-hidden="true">›</span></a>
     </div>
   </section>
 
-  <p class="disclaimer">{{gc_disclaimer}}</p>
+  <section class="product-section faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">{{gc_faq_title}}</h2>
+    <details>
+      <summary>{{gc_faq_1_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_1_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_3_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_3_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_5_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_5_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_7_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_7_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_9_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_9_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_11_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_11_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_13_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_13_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_15_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_15_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_17_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_17_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_19_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_19_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_21_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_21_answer}}</p>
+    </details>
+    <details>
+      <summary>{{gc_faq_23_question}}<span class="faq-indicator" aria-hidden="true"></span></summary>
+      <p>{{gc_faq_23_answer}}</p>
+    </details>
+    <p class="disclaimer">{{gc_disclaimer}}</p>
+  </section>
+
+  <section class="product-section download" aria-labelledby="download-title">
+    <h2 id="download-title">{{gc_download_title}}</h2>
+    <div class="actions">
+      <a class="button primary" href="https://apps.apple.com/app/id6824628987" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C5.9 6.8 4.2 7.8 3.3 9.4c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-3.5-1.3-3.5-4.7zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>
+        {{gc_download}}
+      </a>
+    </div>
+  </section>
+
+  <section class="product-section related" aria-labelledby="related-title">
+    <img src="{{root}}glutenmaps/icon.png" alt="{{gm_icon_alt}}" width="72" height="72" loading="lazy">
+    <div>
+      <h2 id="related-title">{{gc_maps_title}}</h2>
+      <p>{{gc_maps_text}}</p>
+      <p class="availability"><a href="https://apps.apple.com/nl/app/glutenmaps-glutenvrije-plek/id6830831651">{{gc_maps_available}}</a></p>
+      <a href="{{url_glutenmaps}}">{{gc_maps_link}} <span aria-hidden="true">›</span></a>
+    </div>
+  </section>
 </main>
 
 <footer class="minimal">
