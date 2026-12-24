@@ -70,32 +70,38 @@ a:hover { text-decoration: underline; }
 .nav-tools { display: none; align-items: center; height: 48px; margin-left: 20px; }
 
 /* Menuknop met twee streepjes: alleen zichtbaar op smalle schermen. De checkbox zelf blijft onzichtbaar. */
-.menu-toggle { position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.menu-toggle { display: none; position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none; }
 .menu-button {
   display: none;
   position: relative;
-  width: 22px;
-  height: 22px;
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
   cursor: pointer;
 }
 .menu-button span {
   position: absolute;
-  left: 2px;
+  left: 13px;
   width: 18px;
   height: 1.5px;
   background: var(--text);
   border-radius: 1px;
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
-.menu-button span:first-child { top: 7px; }
-.menu-button span:last-child { top: 13px; }
+.menu-button span:first-child { top: 18px; }
+.menu-button span:last-child { top: 24px; }
 /* Open: de twee streepjes draaien naar een kruisje. */
 .menu-toggle:checked ~ .nav-tools .menu-button span:first-child { transform: translateY(3px) rotate(45deg); }
 .menu-toggle:checked ~ .nav-tools .menu-button span:last-child { transform: translateY(-3px) rotate(-45deg); }
 
 @media (max-width: 600px) {
   .nav-tools { display: flex; }
-  .menu-button { display: block; }
+  .menu-toggle, .menu-button { display: block; }
+  .menu-toggle:focus-visible ~ .nav-tools .menu-button {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+    border-radius: 6px;
+  }
   /* De links komen in een paneel onder de balk te hangen, in dezelfde doorschijnende stijl. */
   .nav-links {
     display: none;
@@ -329,6 +335,7 @@ main {
 
 /* Tekstpagina's zoals het privacybeleid en "Wie is Anton?". */
 .article {
+  overflow-wrap: anywhere;
   max-width: 680px;
   margin: 0 auto;
   padding-top: 56px;
@@ -388,6 +395,14 @@ button[type="submit"] {
   background: var(--link);
   color: #fff;
   cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  .article p a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+  button[type="submit"] { color: var(--bg); }
 }
 
 /* Iconen draaien bij het laden om hun verticale as van opzij naar voren, met een lichte veer,

@@ -153,16 +153,16 @@ def nav(lang: str, page: str, strings: dict) -> str:
     # onzichtbare checkbox houdt bij of het menu open is, zodat er geen script voor nodig is.
     return (
         '<nav class="nav">\n'
-        '  <input type="checkbox" id="menu-toggle" class="menu-toggle">\n'
+        f'  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="{escape(s["nav_menu"])}" aria-controls="site-menu">\n'
         f'  <a class="brand" href="{relative(here, page_path(lang, "home"))}">Anton Wubben</a>\n'
-        '  <ul class="nav-links">\n'
+        '  <ul class="nav-links" id="site-menu">\n'
         f'    <li><a href="{relative(here, page_path(lang, "wie"))}">{s["nav_wie"]}</a></li>\n'
         f'    <li><a href="{relative(here, page_path(lang, "glutenscan"))}">{s["nav_glutenscan"]}</a></li>\n'
         f'    <li><a href="{relative(here, page_path(lang, "glutenmaps"))}">{s["nav_glutenmaps"]}</a></li>\n'
         f"    <li>{lang_switch(lang, page, strings)}</li>\n"
         "  </ul>\n"
         '  <div class="nav-tools">\n'
-        '    <label for="menu-toggle" class="menu-button" aria-label="Menu"><span></span><span></span></label>\n'
+        '    <label for="menu-toggle" class="menu-button"><span></span><span></span></label>\n'
         "  </div>\n"
         "</nav>"
     )
