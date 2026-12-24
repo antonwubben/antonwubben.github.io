@@ -265,7 +265,7 @@ def render(lang: str, page: str, templates: dict, strings: dict) -> str:
         key = match.group(1)
         if key not in s:
             raise KeyError(f"Onbekende sleutel {{{{{key}}}}} in template {page} ({lang})")
-        return escape(s[key]) if key.startswith(("gc_step", "gc_author", "gc_faq", "gc_maps", "gc_result_image", "gc_scan_image", "gc_download_title")) else s[key]
+        return escape(s[key]) if key.startswith(("gc_gallery", "gc_author", "gc_faq", "gc_maps", "gc_result_image", "gc_scan_image", "gc_rules_image", "gc_search_image", "gc_download_title")) else s[key]
 
     return re.sub(r"\{\{(\w+)\}\}", sub, html)
 

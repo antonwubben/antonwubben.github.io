@@ -15,60 +15,25 @@
   text-wrap: balance;
 }
 
-.steps h2, .download { text-align: center; }
+.app-gallery h2, .download { text-align: center; }
 
-.steps ol {
-  max-width: 580px;
-  margin: 38px auto 0;
+.app-screenshots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2.4vw, 24px);
+  margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 5vw, 64px);
 }
 
-.step { min-width: 0; }
-
-.step-visual {
-  min-height: 224px;
-  display: grid;
-  place-items: center;
-  margin: 0 0 20px;
-}
-
-.phone-crop {
+.app-screenshots img {
   display: block;
-  position: relative;
-  width: 106px;
-  aspect-ratio: 137 / 287;
-  overflow: hidden;
-  border-radius: 17% / 8%;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, .13);
+  width: 100%;
+  height: auto;
+  border-radius: clamp(14px, 2vw, 24px);
 }
 
-.phone-crop img {
-  display: block;
-  position: absolute;
-  max-width: none;
-  width: 151.1%;
-  left: -25.5%;
-  top: -46%;
-}
-
-.step h3 {
-  margin: 0 0 6px;
-  font-size: 22px;
-  letter-spacing: -.018em;
-}
-
-.step-number {
-  margin-right: .4em;
-  color: var(--muted);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-
-.step p, .related p { color: var(--muted); margin: 0; }
+.related p { color: var(--muted); margin: 0; }
 
 .author {
   display: grid;
@@ -144,20 +109,7 @@
 
 @media (max-width: 600px) {
   .hero + .product-section { margin-top: 20px; }
-  .steps h2 { text-align: left; }
-  .steps ol { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 18px; }
-  .step {
-    display: grid;
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 18px;
-    align-items: center;
-    min-height: 114px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .step:last-child { border-bottom: 0; }
-  .step-visual { min-height: 0; margin: 0; }
-  .phone-crop { width: 55px; }
+  .app-screenshots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .author { grid-template-columns: minmax(0, 1fr); }
   .author-photo { max-width: 168px; }
   .related { gap: 14px; align-items: start; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{metadata}}
-<link rel="stylesheet" href="product.css?v=2">
+<link rel="stylesheet" href="product.css?v=3">
 <link rel="stylesheet" href="{{root}}style.css">
 <link rel="icon" href="{{root}}glutenscan/icon.png">
 {{canonical}}
@@ -30,28 +30,14 @@
     </div>
   </section>
 
-  <section class="product-section steps" aria-labelledby="how-title">
-    <h2 id="how-title">{{gc_steps_title}}</h2>
-    <ol role="list">
-      <li class="step">
-        <div class="step-visual">
-          <span class="phone-crop"><img src="screenshots/{{gc_screenshot_language}}/scan.jpg" alt="{{gc_scan_image_alt}}"></span>
-        </div>
-        <div>
-          <h3><span class="step-number">01</span>{{gc_step_scan}}</h3>
-          <p>{{gc_step_scan_text}}</p>
-        </div>
-      </li>
-      <li class="step">
-        <div class="step-visual">
-          <span class="phone-crop"><img src="screenshots/{{gc_screenshot_language}}/resultaat.jpg" alt="{{gc_result_image_alt}}"></span>
-        </div>
-        <div>
-          <h3><span class="step-number">02</span>{{gc_step_result}}</h3>
-          <p>{{gc_step_result_text}}</p>
-        </div>
-      </li>
-    </ol>
+  <section class="product-section app-gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">{{gc_gallery_title}}</h2>
+    <ul class="app-screenshots" role="list">
+      <li><img src="screenshots/{{gc_screenshot_language}}/scan.jpg" alt="{{gc_scan_image_alt}}" width="1179" height="2556" loading="lazy"></li>
+      <li><img src="screenshots/{{gc_screenshot_language}}/resultaat.jpg" alt="{{gc_result_image_alt}}" width="1179" height="2556" loading="lazy"></li>
+      <li><img src="screenshots/{{gc_screenshot_language}}/uitleg.jpg" alt="{{gc_rules_image_alt}}" width="1179" height="2556" loading="lazy"></li>
+      <li><img src="screenshots/{{gc_screenshot_language}}/zoeken.jpg" alt="{{gc_search_image_alt}}" width="1179" height="2556" loading="lazy"></li>
+    </ul>
   </section>
 
   <section class="product-section author" aria-labelledby="author-title">
