@@ -38,16 +38,17 @@
 <link rel="alternate" hreflang="it" href="https://antonwubben.nl/glutenmaps/index_it.html">
 <link rel="alternate" hreflang="pt" href="https://antonwubben.nl/glutenmaps/index_pt.html">
 <link rel="alternate" hreflang="x-default" href="https://antonwubben.nl/glutenmaps/index.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
 
 <nav class="nav">
   <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menú" aria-controls="site-menu">
-  <a class="brand" href="../index_es.html">Anton Wubben</a>
+  <a class="brand" data-navigation="home" href="../index_es.html">Anton Wubben</a>
   <ul class="nav-links" id="site-menu">
-    <li><a href="../wie/index_es.html">¿Quién es Anton?</a></li>
-    <li><a href="../glutenscan/index_es.html">Glutenscan</a></li>
-    <li><a href="index_es.html">Glutenmaps</a></li>
+    <li><a data-navigation="wie" href="../wie/index_es.html">¿Quién es Anton?</a></li>
+    <li><a data-navigation="glutenscan" href="../glutenscan/index_es.html">Glutenscan</a></li>
+    <li><a data-navigation="glutenmaps" href="index_es.html">Glutenmaps</a></li>
     <li><label class="lang-switch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>ES</span><select aria-label="Idioma" data-event="language_change" data-language="es" data-page="glutenmaps"><option value="index.html" data-target-language="nl">Nederlands</option><option value="index_en.html" data-target-language="en">English</option><option value="index_de.html" data-target-language="de">Deutsch</option><option value="index_es.html" selected data-target-language="es">Español</option><option value="index_fr.html" data-target-language="fr">Français</option><option value="index_it.html" data-target-language="it">Italiano</option><option value="index_pt.html" data-target-language="pt">Português</option></select></label><details class="lang-links"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>ES</span></summary><ul><li><a href="index.html" lang="nl" hreflang="nl" data-event="language_change" data-language="es" data-page="glutenmaps" data-target-language="nl">Nederlands</a></li><li><a href="index_en.html" lang="en" hreflang="en" data-event="language_change" data-language="es" data-page="glutenmaps" data-target-language="en">English</a></li><li><a href="index_de.html" lang="de" hreflang="de" data-event="language_change" data-language="es" data-page="glutenmaps" data-target-language="de">Deutsch</a></li><li><a href="index_es.html" lang="es" hreflang="es" aria-current="page" data-event="language_change" data-language="es" data-page="glutenmaps" data-target-language="es">Español</a></li><li><a href="index_fr.html" lang="fr" hreflang="fr" data-event="language_change" data-language="es" data-page="glutenmaps" data-target-language="fr">Français</a></li><li><a href="index_it.html" lang="it" hreflang="it" data-event="language_change" data-language="es" data-page="glutenmaps" data-target-language="it">Italiano</a></li><li><a href="index_pt.html" lang="pt" hreflang="pt" data-event="language_change" data-language="es" data-page="glutenmaps" data-target-language="pt">Português</a></li></ul></details></li>
   </ul>
   <div class="nav-tools">
@@ -63,7 +64,7 @@
     <p>Encuentra restaurantes, cafeterías y tiendas sin gluten cerca de ti o de viaje. Consulta reseñas de varios restaurantes a la vez y descubre nuevas opciones. Gratis, sin cuenta.</p>
 
     <div class="actions">
-      <a class="button primary" href="https://apps.apple.com/app/apple-store/id6830831651?pt=129638031&amp;ct=WebsiteGlutenMaps&amp;mt=8" target="_blank" rel="noopener" data-event="app_store_click" data-language="es" data-page="glutenmaps" data-app="glutenmaps" data-position="hero">
+      <a class="button primary" href="https://apps.apple.com/app/apple-store/id6830831651?pt=129638031&amp;ct=WebsiteGlutenMaps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-event="app_store_click" data-language="es" data-page="glutenmaps" data-app="glutenmaps" data-position="hero">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C5.9 6.8 4.2 7.8 3.3 9.4c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-3.5-1.3-3.5-4.7zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>
         Descargar en el App Store
       </a>
@@ -186,7 +187,7 @@
   <section class="product-section download" aria-labelledby="download-title">
     <h2 id="download-title">Descarga Glutenmaps</h2>
     <div class="actions">
-      <a class="button primary" href="https://apps.apple.com/app/apple-store/id6830831651?pt=129638031&amp;ct=WebsiteGlutenMaps&amp;mt=8" target="_blank" rel="noopener" data-event="app_store_click" data-language="es" data-page="glutenmaps" data-app="glutenmaps" data-position="secondary_download">
+      <a class="button primary" href="https://apps.apple.com/app/apple-store/id6830831651?pt=129638031&amp;ct=WebsiteGlutenMaps&amp;mt=8" target="_blank" rel="noopener noreferrer" data-event="app_store_click" data-language="es" data-page="glutenmaps" data-app="glutenmaps" data-position="secondary_download">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9C5.9 6.8 4.2 7.8 3.3 9.4c-1.9 3.3-.5 8.2 1.4 10.9.9 1.3 2 2.8 3.4 2.7 1.4-.1 1.9-.9 3.5-.9s2.1.9 3.5.9c1.5 0 2.4-1.3 3.3-2.6 1-1.5 1.5-3 1.5-3.1-.1 0-3.5-1.3-3.5-4.7zM13.9 5c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5z"/></svg>
         Descargar en el App Store
       </a>
@@ -197,14 +198,15 @@
     <img class="image-reveal" src="../glutenscan/icon.png" alt="Icono de la app Glutenscan" width="72" height="72" loading="lazy">
     <div>
       <h2 id="related-title">¿También haces la compra sin gluten?</h2>
-      <p>Comprueba si un producto tiene gluten con GlutenScan, escaneando su código de barras o lista de ingredientes.</p>
-      <a href="../glutenscan/index_es.html" data-event="cross_promotion_click" data-language="es" data-page="glutenmaps" data-app="glutenscan" data-position="cross_promotion">Descubre GlutenScan <span aria-hidden="true">›</span></a>
+      <p>Comprueba si un producto tiene gluten con Glutenscan, escaneando su código de barras o lista de ingredientes.</p>
+      <a href="../glutenscan/index_es.html" data-event="cross_promotion_click" data-language="es" data-page="glutenmaps" data-app="glutenscan" data-position="cross_promotion">Descubre Glutenscan <span aria-hidden="true">›</span></a>
     </div>
   </section>
 </main>
 
 <footer class="minimal">
   <span>© 2026 Anton Wubben</span>
+  <a data-website-privacy-link href="../glutenscan/privacy_es.html#website-privacy">Privacidad del sitio web</a>
 </footer>
 
 <script>

@@ -36,16 +36,17 @@
 <link rel="alternate" hreflang="it" href="https://antonwubben.nl/glutenmaps/privacy_it.html">
 <link rel="alternate" hreflang="pt" href="https://antonwubben.nl/glutenmaps/privacy_pt.html">
 <link rel="alternate" hreflang="x-default" href="https://antonwubben.nl/glutenmaps/privacy.html">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 <body>
 
 <nav class="nav">
   <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menu" aria-controls="site-menu">
-  <a class="brand" href="../index_pt.html">Anton Wubben</a>
+  <a class="brand" data-navigation="home" href="../index_pt.html">Anton Wubben</a>
   <ul class="nav-links" id="site-menu">
-    <li><a href="../wie/index_pt.html">Quem é o Anton?</a></li>
-    <li><a href="../glutenscan/index_pt.html">Glutenscan</a></li>
-    <li><a href="index_pt.html">Glutenmaps</a></li>
+    <li><a data-navigation="wie" href="../wie/index_pt.html">Quem é o Anton?</a></li>
+    <li><a data-navigation="glutenscan" href="../glutenscan/index_pt.html">Glutenscan</a></li>
+    <li><a data-navigation="glutenmaps" href="index_pt.html">Glutenmaps</a></li>
     <li><label class="lang-switch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span><select aria-label="Idioma" data-event="language_change" data-language="pt" data-page="gm_privacy"><option value="privacy.html" data-target-language="nl">Nederlands</option><option value="privacy_en.html" data-target-language="en">English</option><option value="privacy_de.html" data-target-language="de">Deutsch</option><option value="privacy_es.html" data-target-language="es">Español</option><option value="privacy_fr.html" data-target-language="fr">Français</option><option value="privacy_it.html" data-target-language="it">Italiano</option><option value="privacy_pt.html" selected data-target-language="pt">Português</option></select></label><details class="lang-links"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>PT</span></summary><ul><li><a href="privacy.html" lang="nl" hreflang="nl" data-event="language_change" data-language="pt" data-page="gm_privacy" data-target-language="nl">Nederlands</a></li><li><a href="privacy_en.html" lang="en" hreflang="en" data-event="language_change" data-language="pt" data-page="gm_privacy" data-target-language="en">English</a></li><li><a href="privacy_de.html" lang="de" hreflang="de" data-event="language_change" data-language="pt" data-page="gm_privacy" data-target-language="de">Deutsch</a></li><li><a href="privacy_es.html" lang="es" hreflang="es" data-event="language_change" data-language="pt" data-page="gm_privacy" data-target-language="es">Español</a></li><li><a href="privacy_fr.html" lang="fr" hreflang="fr" data-event="language_change" data-language="pt" data-page="gm_privacy" data-target-language="fr">Français</a></li><li><a href="privacy_it.html" lang="it" hreflang="it" data-event="language_change" data-language="pt" data-page="gm_privacy" data-target-language="it">Italiano</a></li><li><a href="privacy_pt.html" lang="pt" hreflang="pt" aria-current="page" data-event="language_change" data-language="pt" data-page="gm_privacy" data-target-language="pt">Português</a></li></ul></details></li>
   </ul>
   <div class="nav-tools">
@@ -106,11 +107,21 @@
 <h2>Alterações</h2>
 <p>Em caso de alterações a esta política, esta página é atualizada, com a data no topo.</p>
 
+<!-- website-privacy -->
+<section id="website-privacy" aria-labelledby="website-privacy-title">
+<h2 id="website-privacy-title">Privacidade do sítio web</h2>
+<p>Este sítio não utiliza um sistema próprio de análise de visitas nem cookies de análise. O GitHub Pages regista os endereços IP para fins de segurança. Ao abrir uma ligação para a App Store, aplica-se a política de privacidade da Apple.</p>
+<p>Para medir a visibilidade nas pesquisas e as transferências, utilizamos relatórios agregados do Google Search Console e do App Store Connect. Não associamos estes valores a visitantes individuais.</p>
+</section>
+<!-- /website-privacy -->
 <h2 id="contact">Contacto</h2>
 <p>Dúvidas sobre privacidade ou sobre a app? Use o formulário abaixo. A sua mensagem é entregue ao programador através do FormSubmit. O seu endereço de e-mail só é necessário se quiser resposta.</p>
 <!-- Na het versturen komt de bezoeker terug op deze pagina met ?sent=1; het script onderaan toont dan het bedankje. -->
 <p class="sent" hidden>Obrigado, a sua mensagem foi enviada.</p>
-<form action="https://formsubmit.co/antonwubben@icloud.com" method="POST">
+<!-- website-feedback -->
+<p id="website-feedback-notice">O FormSubmit envia a sua mensagem e, se o indicar, o seu endereço de e-mail a Anton Wubben para que possa tratar do seu comentário. O FormSubmit indica que conserva os envios durante 30 dias. Não partilhe informações médicas.</p>
+<!-- /website-feedback -->
+<form action="https://formsubmit.co/antonwubben@icloud.com" method="POST" aria-describedby="website-feedback-notice">
   <input type="hidden" name="_subject" value="Glutenmaps: mensagem através da página de privacidade">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_next" value="https://antonwubben.nl/glutenmaps/privacy_pt.html?sent=1#contact">
@@ -127,6 +138,7 @@
 
 <footer class="minimal">
   <span>© 2026 Anton Wubben</span>
+  <a data-website-privacy-link href="../glutenscan/privacy_pt.html#website-privacy">Privacidade do sítio web</a>
 </footer>
 
 <script>
